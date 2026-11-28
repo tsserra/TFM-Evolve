@@ -1,4 +1,3 @@
-
 # TFM - EVOLVE
 
 Proyecto transversal del Máster de Data Science e Inteligencia Artificial (2026-2027).
@@ -9,12 +8,18 @@ Proyecto transversal del Máster de Data Science e Inteligencia Artificial (2026
 |---|---|
 | Álvaro Álvarez Zazo | [@SirZazo](https://github.com/SirZazo) |
 | Antoni Serra Serra | [@tsserra](https://github.com/tsserra) |
-| Daniel Fabelo Santana |[@DannyCanario](https://github.com/DannyCanario)|
+| Daniel Fabelo Santana | [@DannyCanario](https://github.com/DannyCanario) |
 | Cynthia Pérez Gil | [@CynthiaPerezGil](https://github.com/CynthiaPerezGil) |
 
 ## Estado del proyecto
 
 **Exploración de ideas**
+
+Actualmente, GameVision AI se está evaluando como candidata provisional
+en la Actividad 1: fuentes de datos, EDA y limpieza.
+
+El objetivo de esta fase es comprobar la disponibilidad, calidad
+y viabilidad de los datos antes de la selección definitiva del producto.
 
 ## Propuestas de producto
 
@@ -30,52 +35,59 @@ Sistema inteligente de predicción de reingresos hospitalarios mediante intelige
 
 Plataforma de análisis del rendimiento futbolístico y predicción de resultados mediante inteligencia artificial. Permite comparar jugadores y equipos y estimar las probabilidades de victoria, empate o derrota.
 
-
-
 ## Documentación
 
 - [Actividad 0 - Ideas de producto](docs/entregas/00_ideas.md)
+- [Documentación de datos](data/README.md)
 
+## Inicialización del proyecto
 
-## Configuración del entorno de desarrollo
+Una vez clonado el repositorio, seguir los siguientes pasos
+desde la raíz del proyecto.
 
 ### Requisitos previos
 
-- Python 3.12 (versión de referencia: 3.12.3).
+- Python 3.
 - Git.
-- Visual Studio Code (recomendado).
+- Conexión a Internet.
+- Espacio disponible en disco.
 
-### Instalación en Linux / WSL
+### 1. Crear y activar el entorno virtual
 
-**1. Crear el entorno virtual**
+En Linux o WSL:
 
 ```bash
 python3 -m venv .venv
-```
-
-**2. Activar el entorno virtual**
-
-```bash
 source .venv/bin/activate
 ```
 
-**3. Instalar las dependencias**
+### 2. Instalar las dependencias
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-**4. Verificar la instalación**
+### 3. Descargar los datos de origen
 
 ```bash
-python -m pip check
+python -m src.ingestion.download_statsbomb
 ```
 
-### Dependencias principales
+Este proceso automatiza la descarga de StatsBomb Open Data
+y almacena los datos originales en la capa Bronze:
 
-- Pandas: procesamiento de datos.
-- NumPy: cálculo numérico.
-- PyArrow: almacenamiento en formato Parquet.
-- Requests: descarga de datos.
+`data/bronze/statsbomb/`
 
-El entorno virtual es local y no debe subirse al repositorio.
+La descarga inicial ocupa aproximadamente 16 GB, aunque
+durante la ejecución se necesita espacio adicional para
+almacenar temporalmente el repositorio de origen.
+
+El proceso registra el hash del commit de origen para
+mantener la trazabilidad de los datos. Actualmente, descarga
+la última versión disponible del repositorio de StatsBomb.
+
+Los datos descargados se almacenan localmente y se excluyen
+del control de versiones mediante `.gitignore`.
+
+Para más información, consultar la
+[documentación de datos](data/README.md).
