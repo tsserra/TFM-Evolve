@@ -108,6 +108,24 @@ python -m src.sampling.select_match_sample --competition-id 2 --season-id 27 --m
   marcador; estado; commit de origen; rutas relativas a match/events/
   lineups; y flags de disponibilidad.
 
+### Load sample manifest
+
+El script `src/sampling/load_sample.py` carga la muestra a partir del
+manifiesto (sin copiar datos), usando las rutas Bronze referenciadas.
+
+```python
+from src.sampling.load_sample import load_sample
+
+matches_df, events_df, lineups_df = load_sample(
+    "data/samples/premier_league_2015_2016_mw1-2.csv"
+)
+```
+
+- Devuelve una tupla de 3 DataFrames relacionados por `match_id`.
+- `matches_df`: partidos cargados desde los JSON originales.
+- `events_df`: eventos de los partidos de la muestra.
+- `lineups_df`: una fila por jugador, equipo y partido.
+
 ### Source usage note
 
 StatsBomb Open Data indica en su repositorio público que los datos se
