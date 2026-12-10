@@ -10,15 +10,16 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 from pathlib import Path
 from typing import Iterable
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_BRONZE_DIR = ROOT / "data" / "bronze" / "statsbomb"
-DEFAULT_OUTPUT = ROOT / "data" / "samples" / "premier_league_2015_2016_mw1-2.csv"
 DEFAULT_COMPETITION_ID = 2
 DEFAULT_SEASON_ID = 27
 DEFAULT_MATCHWEEKS = "1-2"
+DEFAULT_OUTPUT_NAME = "premier_league_2015_2016_mw1-2.csv"
 
 MANIFEST_FIELDS = [
     "competition_id",
@@ -66,6 +67,50 @@ def parse_matchweeks(value: str) -> list[int]:
     return sorted(weeks)
 
 
+def slugify(value: str) -> str:
+    text = re.sub(r"[^a-z0-9]+", "_", value.lower()).strip("_")
+    return text or "competition"
+
+
+def format_matchweeks(matchweeks: list[int]) -> str:
+    ranges: list[str] = []
+    start = prev = matchweeks[0]
+    for week in matchweeks[1:]:
+        if week == prev + 1:
+            prev = week
+            continue
+        ranges.append(f"{start}-{prev}" if start != prev else str(start))
+        start = prev = week
+    ranges.append(f"{start}-{prev}" if start != prev else str(start))
+    return "_".join(ranges).replace("-", "-")
+
+
+def matchweek_label(matchweeks: list[int]) -> str:
+    parts: list[str] = []
+    start = prev = matchweeks[0]
+    for week in matchweeks[1:]:
+        if week == prev + 1:
+            prev = week
+            continue
+        parts.append(f"{start}-{prev}" if start != prev else str(start))
+        start = prev = week
+    parts.append(f"{start}-{prev}" if start != prev else str(start))
+    return "mw" + "_".join(parts)
+
+
+def default_output_path(competition: dict, matchweeks: list[int]) -> Path:
+    if (
+        competition.get("competition_id") == DEFAULT_COMPETITION_ID
+        and competition.get("season_id") == DEFAULT_SEASON_ID
+        and matchweeks == parse_matchweeks(DEFAULT_MATCHWEEKS)
+    ):
+        return ROOT / "data" / "samples" / DEFAULT_OUTPUT_NAME
+
+    comp = slugify(str(competition.get("competition_name", "competition")))
+    season = slugify(str(competition.get("season_name", "season")))
+    return ROOT / "data" / "samples" / f"{comp}_{season}_{matchweek_label(matchweeks)}.csv"
+
+
 def load_json(path: Path) -> object:
     with path.open(encoding="utf-8") as handle:
         return json.load(handle)
@@ -83,7 +128,10 @@ def resolve_competition(
 
 
 def relative_path(path: Path, base: Path) -> str:
-    return path.relative_to(base).as_posix()
+    try:
+        return path.relative_to(base).as_posix()
+    except ValueError:
+        return path.resolve().as_posix()
 
 
 def build_manifest_rows(
@@ -93,22 +141,36 @@ def build_manifest_rows(
     bronze_dir: Path,
     source_commit: str,
 ) -> list[dict]:
+    available_weeks = {m.get("match_week") for m in matches}
+    missing_weeks = [week for week in matchweeks if week not in available_weeks]
+    if missing_weeks:
+        raise ValueError(f"Requested matchweeks not found in matches file: {missing_weeks}")
+
     selected = [m for m in matches if m.get("match_week") in set(matchweeks)]
-    selected.sort(key=lambda m: (m.get("match_week"), m.get("match_date"), m.get("kick_off"), m.get("match_id")))
+    selected.sort(
+        key=lambda m: (m.get("match_week"), m.get("match_date"), m.get("kick_off"), m.get("match_id"))
+    )
+
+    match_ids = [m.get("match_id") for m in selected]
+    if len(match_ids) != len(set(match_ids)):
+        duplicates = sorted({mid for mid in match_ids if match_ids.count(mid) > 1})
+        raise ValueError(f"Duplicate match_id values found in selection: {duplicates}")
 
     rows: list[dict] = []
     missing: list[str] = []
     for match in selected:
         match_id = match["match_id"]
-        match_path = bronze_dir / "matches" / str(competition["competition_id"]) / f"{competition['season_id']}.json"
+        match_path = (
+            bronze_dir / "matches" / str(competition["competition_id"]) / f"{competition['season_id']}.json"
+        )
         events_path = bronze_dir / "events" / f"{match_id}.json"
         lineups_path = bronze_dir / "lineups" / f"{match_id}.json"
         events_available = events_path.exists()
         lineups_available = lineups_path.exists()
         if not events_available:
-            missing.append(str(events_path))
+            missing.append(relative_path(events_path, ROOT))
         if not lineups_available:
-            missing.append(str(lineups_path))
+            missing.append(relative_path(lineups_path, ROOT))
 
         rows.append(
             {
@@ -157,6 +219,20 @@ def write_manifest(rows: list[dict], output_path: Path) -> None:
         writer.writerows(rows)
 
 
+def validate_team_appearances(rows: list[dict], expected_teams: int, expected_matches_per_team: int) -> None:
+    counts: dict[str, int] = {}
+    for row in rows:
+        for key in ("home_team_name", "away_team_name"):
+            name = str(row.get(key))
+            counts[name] = counts.get(name, 0) + 1
+    if len(counts) != expected_teams or any(v != expected_matches_per_team for v in counts.values()):
+        raise ValueError(
+            "Unexpected team appearance distribution: "
+            f"teams={len(counts)}, expected_teams={expected_teams}, "
+            f"expected_matches_per_team={expected_matches_per_team}"
+        )
+
+
 def summarize(rows: list[dict], matchweeks: list[int]) -> str:
     weeks = sorted({row["match_week"] for row in rows})
     dates = [row["match_date"] for row in rows]
@@ -178,14 +254,18 @@ def parse_args() -> argparse.Namespace:
         default=DEFAULT_MATCHWEEKS,
         help="Matchweeks to include, e.g. '1-2' or '1,2,5-6'",
     )
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        help="Output CSV path. If omitted, a name is generated from the selection.",
+    )
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
     bronze_dir = args.bronze_dir.resolve()
-    output_path = args.output if args.output.is_absolute() else (ROOT / args.output)
     matchweeks = parse_matchweeks(args.matchweeks)
 
     competitions = load_json(bronze_dir / "competitions.json")
@@ -200,14 +280,26 @@ def main() -> None:
 
     commit_path = bronze_dir / "_source_commit.txt"
     source_commit = commit_path.read_text(encoding="utf-8").strip() if commit_path.exists() else ""
+    if not source_commit:
+        raise ValueError(f"Missing or empty source commit file: {commit_path}")
 
     rows = build_manifest_rows(matches, competition, matchweeks, bronze_dir, source_commit)
+    if (
+        args.competition_id == DEFAULT_COMPETITION_ID
+        and args.season_id == DEFAULT_SEASON_ID
+        and matchweeks == parse_matchweeks(DEFAULT_MATCHWEEKS)
+    ):
+        validate_team_appearances(rows, expected_teams=20, expected_matches_per_team=2)
+
+    output_path = args.output if args.output else default_output_path(competition, matchweeks)
+    if not output_path.is_absolute():
+        output_path = (ROOT / output_path).resolve()
     write_manifest(rows, output_path)
 
     print("Sample manifest created.")
     print(f"Output: {output_path}")
     print(summarize(rows, matchweeks))
-    print(f"Source commit: {source_commit or 'not found'}")
+    print(f"Source commit: {source_commit}")
 
 
 if __name__ == "__main__":

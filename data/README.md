@@ -92,14 +92,12 @@ la Premier League 2015/2016 (competición `2`, temporada `27`).
 python -m src.sampling.select_match_sample
 ```
 
-Parámetros configurables (valores por defecto orientados a esta muestra):
+Parámetros configurables (valores por defecto orientados a esta muestra).
+Si se omite `--output`, el nombre del manifiesto se genera según la
+competición, temporada y jornadas seleccionadas.
 
 ```bash
-python -m src.sampling.select_match_sample \
-  --competition-id 2 \
-  --season-id 27 \
-  --matchweeks 1-2 \
-  --output data/samples/premier_league_2015_2016_mw1-2.csv
+python -m src.sampling.select_match_sample --competition-id 2 --season-id 27 --matchweeks 1-2 --output data/samples/premier_league_2015_2016_mw1-2.csv
 ```
 
 ### Manifest output
