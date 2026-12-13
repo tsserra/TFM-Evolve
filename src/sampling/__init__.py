@@ -1,1 +1,1 @@
-"""Sampling utilities for GameVision."""
+"""Utilidades de muestreo de GameVision."""
