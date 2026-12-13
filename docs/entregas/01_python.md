@@ -16,9 +16,9 @@ Asimismo, se contempla la incorporación progresiva de técnicas estadísticas, 
 
 La aplicación concreta de estas técnicas estará condicionada por las características, la calidad y las posibilidades analíticas de los datos, así como por los objetivos de las distintas actividades del proyecto transversal.
 
-De acuerdo con la delimitación del ámbito competitivo establecida en el apartado A.3, se utilizarán como punto de partida los datos de la **Primera División masculina de fútbol de España (LaLiga), correspondientes a la temporada 2015/2016**, disponibles en StatsBomb Open Data.
+De acuerdo con la delimitación del ámbito competitivo descrita en el apartado «Frecuencia y cobertura» de este documento, se utilizarán como punto de partida los datos de la **Primera División masculina de fútbol de España (LaLiga), correspondientes a la temporada 2015/2016**, disponibles en StatsBomb Open Data.
 
-La cobertura competitiva de la temporada se encuentra respaldada documentalmente. No obstante, deberán verificarse de forma reproducible la cobertura efectiva, la integridad, la estructura, la calidad y la adecuación de los datos a las necesidades del proyecto.
+La cobertura competitiva de la temporada está respaldada documentalmente y se ha verificado sobre los archivos descargados: 380 partidos, 38 jornadas y 20 equipos, todos con sus archivos de eventos y alineaciones. Las comprobaciones de integridad, estructura, calidad y adecuación de los datos a las necesidades del proyecto se realizan de forma reproducible sobre una muestra piloto seleccionada mediante un manifiesto de muestreo.
 
 La incorporación de fuentes adicionales estará condicionada a la comprobación de su necesidad, disponibilidad, calidad, cobertura, compatibilidad y condiciones de uso.
 
@@ -164,8 +164,8 @@ Esta categoría comprende las variables necesarias para identificar inequívocam
 | **VAR-001** | **Identificador del jugador** | Código único asociado al futbolista dentro de la fuente de datos. | VD | Jugador | Permite identificar inequívocamente a cada futbolista dentro de la fuente, relacionar sus registros y evitar errores de atribución derivados de nombres coincidentes o diferentes denominaciones. |
 | **VAR-002** | **Nombre del jugador** | Nombre registrado del futbolista. | VD | Jugador | Facilita la identificación, búsqueda y consulta de los futbolistas por parte del analista de scouting, proporcionando una representación comprensible de la entidad analizada. |
 | **VAR-003** | **Nombre deportivo** | Nombre habitual, abreviado o deportivo del futbolista. | VD | Jugador | Facilita la identificación y búsqueda de futbolistas conocidos mediante nombres habituales, abreviados o deportivos diferentes de su nombre completo. |
-| **VAR-004** | **Fecha de nacimiento** | Fecha de nacimiento del jugador. | VD | Jugador | Permite calcular la edad del futbolista en una fecha de referencia del periodo competitivo analizado. Su utilización deberá limitarse a los casos en los que resulte necesaria para la finalidad del proyecto. |
-| **VAR-005** | **Edad** | Edad del jugador en una fecha de referencia del periodo analizado. | VC | Jugador-periodo | Permite calcular la edad del futbolista en una fecha de referencia del periodo competitivo analizado. Su utilización deberá limitarse a los casos en los que resulte necesaria para la finalidad del proyecto. |
+| **VAR-004** | **Fecha de nacimiento** | Fecha de nacimiento del jugador. | VD | Jugador | Constituye el dato de origen necesario para obtener la edad del futbolista (VAR-005). Su utilización deberá limitarse a los casos en los que resulte necesaria para la finalidad del proyecto. |
+| **VAR-005** | **Edad** | Edad del jugador en una fecha de referencia del periodo analizado. | VC | Jugador-periodo | Permite contextualizar el rendimiento según la etapa de la carrera deportiva del futbolista y comparar perfiles de edad similar. Su utilización deberá limitarse a los casos en los que resulte necesaria para la finalidad del proyecto. |
 | **VAR-006** | **Nacionalidad** | Nacionalidad registrada del futbolista. | VD | Jugador | Proporciona información descriptiva complementaria para la identificación y consulta de los perfiles deportivos, sin constituir una medida del rendimiento individual. |
 | **VAR-007** | **Dorsal** | Número de camiseta utilizado durante el encuentro. | VD | Jugador-partido | Facilita la identificación del futbolista dentro de un encuentro y permite realizar comprobaciones de correspondencia con la información de las alineaciones. |
 
@@ -206,7 +206,7 @@ Esta categoría comprende las variables necesarias para interpretar el rendimien
 | **VAR-022** | **Identificador del equipo visitante** | Código del equipo que participa como visitante. | VD | Partido | Permite identificar al equipo que participa como visitante y contextualizar las actuaciones individuales en función de dicha condición. |
 | **VAR-023** | **Goles del equipo local** | Número de goles anotados por el equipo local. | VD | Partido | Permite conocer la producción goleadora del equipo local, determinar el resultado del encuentro y contextualizar el rendimiento individual dentro del resultado colectivo. |
 | **VAR-024** | **Goles del equipo visitante** | Número de goles anotados por el equipo visitante. | VD | Partido | Permite conocer la producción goleadora del equipo visitante, determinar el resultado del encuentro y contextualizar el rendimiento individual dentro del resultado colectivo. |
-| **VAR-025** | **Condición local o visitante** | Condición en la que participa el equipo analizado. | VC | Equipo-partido | Permite conocer la producción goleadora del equipo visitante, determinar el resultado del encuentro y contextualizar el rendimiento individual dentro del resultado colectivo. |
+| **VAR-025** | **Condición local o visitante** | Condición en la que participa el equipo analizado. | VC | Equipo-partido | Permite contextualizar el rendimiento individual según el equipo dispute el encuentro como local o como visitante. |
 | **VAR-026** | **Resultado del encuentro** | Victoria, empate o derrota desde la perspectiva del equipo analizado. | VC | Equipo-partido | Permite contextualizar el rendimiento individual según el resultado colectivo obtenido, sin atribuir la victoria, el empate o la derrota exclusivamente a la actuación de un futbolista. |
 
 ##### NI-05. Posición y función deportiva
@@ -301,7 +301,7 @@ Las variables comunes y las específicas de cada tipo de evento podrán comparti
 | --- | --- | --- | --- | --- |
 | **VAR-074** | **Tipo de duelo** | Clasificación del enfrentamiento individual registrado. | VD | Permite distinguir las modalidades de enfrentamiento individual y caracterizar las acciones de disputa del balón registradas. |
 | **VAR-075** | **Resultado del duelo** | Resultado de la disputa individual. | VD | Permite conocer el desenlace de los enfrentamientos individuales y constituye una referencia para evaluar su eficacia. |
-| **VAR-076** | **Resultado de la interceptación** | Resultado registrado de la acción de interceptación. | VD | Permite conocer el desenlace de los enfrentamientos individuales y constituye una referencia para evaluar su eficacia. |
+| **VAR-076** | **Resultado de la interceptación** | Resultado registrado de la acción de interceptación. | VD | Permite conocer si la interceptación logra recuperar o conservar el balón para el equipo y constituye una referencia para evaluar la eficacia de estas acciones defensivas. |
 | **VAR-077** | **Resultado de la recuperación** | Resultado o condición registrada de la recuperación del balón. | VD | Permite evaluar el resultado o las condiciones registradas de las acciones de recuperación del balón, atendiendo a las convenciones de la fuente. |
 | **VAR-078** | **Tipo de bloqueo** | Clasificación o características del bloqueo realizado, cuando estén disponibles. | VD | Permite diferenciar las características de las acciones de bloqueo y enriquecer la caracterización de la actividad defensiva del futbolista. |
 | **VAR-079** | **Despeje aéreo** | Identificación de un despeje asociado a una acción aérea. | VD | Permite identificar y cuantificar la participación del futbolista en acciones defensivas de despeje asociadas al juego aéreo. |
@@ -425,7 +425,7 @@ Estos elementos se utilizarán principalmente durante la evaluación de las fuen
 | **VAR-141** | **Presencia de datos personales** | Identificación de información relativa a personas físicas. | MD | Permite identificar la existencia de información relativa a personas físicas y evaluar los requisitos aplicables en materia de protección de datos. |
 | **VAR-142** | **Medidas de protección de datos** | Medidas previstas para garantizar una utilización responsable de la información. | MD | Permite documentar las medidas adoptadas para garantizar una utilización responsable de la información, incluyendo la minimización de datos y la limitación del acceso cuando proceda. |
 
-Estos elementos se documentarán principalmente en el apartado C, correspondiente a la identificación y documentación de las fuentes, así como durante las posteriores fases de adquisición y tratamiento de los datos.
+Estos elementos se documentarán principalmente en el apartado «Identificación y documentación de las fuentes de datos», así como durante las posteriores fases de adquisición y tratamiento de los datos.
 
 Su identificación no implica que deban incorporarse como columnas de los conjuntos de datos deportivos.
 
@@ -459,6 +459,8 @@ Las relaciones establecidas tienen carácter ilustrativo y no exhaustivo. La rea
 
 Su identificación no constituye una selección definitiva de los indicadores, funcionalidades o técnicas analíticas que se incorporarán al producto mínimo viable.
 
+La disponibilidad efectiva de cada variable en los datos obtenidos se contrasta en el apartado «Disponibilidad de las variables identificadas», al final de este documento.
+
 ## Identificación y documentación de las fuentes de datos
 
 ### Finalidad
@@ -477,7 +479,7 @@ Este proceso **permitirá contrastar las necesidades de información y las varia
 
 **Estado del acceso:** Acceso público confirmado
 
-**Estado de selección:** Fuente principal seleccionada, pendiente de validación técnica completa
+**Estado de selección:** Fuente principal seleccionada. Acceso, estructura y cobertura de la temporada comprobados sobre los archivos descargados; la evaluación de la calidad se realiza sobre la muestra piloto.
 
 ## **Fuente de datos StatsBomb Open Data**
 
@@ -498,29 +500,31 @@ La fuente tiene carácter externo y secundario, puesto que el equipo de GameVisi
 | Denominación | StatsBomb Open Data |
 | Proveedor | Hudl StatsBomb |
 | Plataforma de alojamiento | GitHub |
-| Repositorio oficial | [Hudl Open Data](https://github.com/hudl/open-data?utm_source=chatgpt.com) |
-| Referencia original | [StatsBomb Open Data](https://github.com/statsbomb/open-data?utm_source=chatgpt.com) |
-| Documentación técnica | [Directorio de documentación](https://github.com/hudl/open-data/tree/master/doc?utm_source=chatgpt.com) |
+| Repositorio oficial | [Hudl Open Data](https://github.com/hudl/open-data) |
+| Referencia original | [StatsBomb Open Data](https://github.com/statsbomb/open-data) |
+| Documentación técnica | [Directorio de documentación](https://github.com/hudl/open-data/tree/master/doc) |
 | Rama de referencia | `master` |
 | Directorio de datos | `data/` |
-| Protocolo de acceso | HTTPS |
+| Protocolo de acceso | HTTPS (clonado mediante Git) |
 | Accesibilidad técnica | Pública |
+| Fecha de adquisición de los datos | 28/11/2026 |
+| Versión adquirida (commit) | `4b73468fc5b0f1950f9f66fada70ad3a4f9327cb` |
 | Fecha de consulta documental | 11/12/2026 |
 
 #### **C. Método de obtención**
 
-El método de obtención previsto consiste en la **descarga selectiva de los archivos JSON publicados en el repositorio StatsBomb Open Data mediante peticiones HTTPS**.
+El método de obtención implementado consiste en la **descarga automatizada del directorio `data/` del repositorio StatsBomb Open Data mediante un script de Python que clona el repositorio con Git** (`src/ingestion/download_statsbomb.py`).
 
-Aunque los archivos publicados proceden de exportaciones de StatsBomb Data API, GameVision AI no accederá directamente a la API comercial del proveedor, sino a los **archivos disponibles en su repositorio público.**
+Aunque los archivos publicados proceden de exportaciones de StatsBomb Data API, GameVision AI no accede directamente a la API comercial del proveedor, sino a los **archivos disponibles en su repositorio público.**
 
-Se contemplan dos procedimientos de adquisición:
+Se utilizan dos procedimientos complementarios:
 
-| Procedimiento | Finalidad |
-| --- | --- |
-| **Descarga manual** | Obtención de una **muestra real inicial para comprobar la accesibilidad y estructura de los datos.** |
-| **Descarga automatizada mediante Python** | Adquisición reproducible de los archivos correspondientes a la **competición y temporada seleccionadas.** |
+| Procedimiento | Finalidad | Estado |
+| --- | --- | --- |
+| **Consulta manual en GitHub** | Inspección documental de la estructura de los archivos y de la documentación del proveedor, sin descargar ni redistribuir los datos. | Realizada (partido `3825739`, véase «Granularidad y variables»). |
+| **Descarga automatizada mediante Python** | Adquisición reproducible de los archivos originales en la capa Bronze del proyecto. | Implementada. |
 
-La descarga automatizada permitirá seleccionar exclusivamente los archivos correspondientes a LaLiga 2015/2016, conservar los datos originales y registrar las posibles incidencias durante el proceso de adquisición.
+La descarga automatizada obtiene el repositorio completo (todas las competiciones y temporadas publicadas) en lugar de los archivos de LaLiga 2015/2016. Esta decisión simplifica la adquisición y conserva intactos los archivos originales, a costa de un mayor volumen de almacenamiento. La delimitación a la competición y temporada seleccionadas se realiza posteriormente mediante el procedimiento de muestreo descrito en el apartado E.8.
 
 #### **D. Formato de origen**
 
@@ -534,13 +538,13 @@ Los datos se distribuyen mediante **archivos en formato JSON (*JavaScript Object
 | Estructura | Semiestructurada |
 | Organización interna | Objetos, pares clave-valor, listas y estructuras anidadas. |
 | Organización externa | Archivos y directorios diferenciados según el componente de información. |
-| Codificación | UTF-8, pendiente de comprobación durante la adquisición. |
+| Codificación | UTF-8. Comprobado: los archivos de partidos, eventos y alineaciones de LaLiga 2015/2016 se leen correctamente con esta codificación. |
 
 #### **E. Procedimiento de acceso y adquisición**
 
 ##### **E.1. Acceso al repositorio oficial**
 
-Acceder al [repositorio StatsBomb Open Data](https://github.com/hudl/open-data?utm_source=chatgpt.com) y localizar los siguientes elementos:
+Acceder al [repositorio StatsBomb Open Data](https://github.com/hudl/open-data) y localizar los siguientes elementos:
 
 - `README.md`: descripción general de la fuente.
 - `LICENSE.pdf`: condiciones de utilización.
@@ -549,7 +553,7 @@ Acceder al [repositorio StatsBomb Open Data](https://github.com/hudl/open-data?u
 
 ##### **E.2. Identificación de la competición y temporada**
 
-Consultar el archivo [competitions.json](https://github.com/hudl/open-data/blob/master/data/competitions.json?utm_source=chatgpt.com) y localizar el registro correspondiente al ámbito competitivo seleccionado.
+Consultar el archivo [competitions.json](https://github.com/hudl/open-data/blob/master/data/competitions.json) y localizar el registro correspondiente al ámbito competitivo seleccionado.
 
 | Parámetro | Valor |
 | --- | --- |
@@ -561,13 +565,13 @@ Consultar el archivo [competitions.json](https://github.com/hudl/open-data/blob/
 
 ##### **E.3. Obtención del listado de partidos**
 
-Acceder al archivo [data/matches/11/27.json](https://github.com/hudl/open-data/blob/master/data/matches/11/27.json?utm_source=chatgpt.com).
+Acceder al archivo [data/matches/11/27.json](https://github.com/hudl/open-data/blob/master/data/matches/11/27.json).
 
 Extraer los identificadores de los encuentros mediante el campo `match_id`, que permitirá localizar los correspondientes archivos de alineaciones y eventos deportivos.
 
 ##### **E.4. Obtención de los archivos de alineaciones**
 
-Localizar los archivos correspondientes a los partidos seleccionados en el [directorio de alineaciones](https://github.com/hudl/open-data/tree/master/data/lineups?utm_source=chatgpt.com).
+Localizar los archivos correspondientes a los partidos seleccionados en el [directorio de alineaciones](https://github.com/hudl/open-data/tree/master/data/lineups).
 
 La estructura de las rutas de acceso es la siguiente:
 
@@ -575,7 +579,7 @@ La estructura de las rutas de acceso es la siguiente:
 
 ##### **E.5. Obtención de los archivos de eventos deportivos**
 
-Localizar los archivos correspondientes a los partidos seleccionados en el [directorio de eventos](https://github.com/hudl/open-data/tree/master/data/events?utm_source=chatgpt.com).
+Localizar los archivos correspondientes a los partidos seleccionados en el [directorio de eventos](https://github.com/hudl/open-data/tree/master/data/events).
 
 La estructura de las rutas de acceso es la siguiente:
 
@@ -583,28 +587,82 @@ La estructura de las rutas de acceso es la siguiente:
 
 ##### **E.6. Descarga y almacenamiento de los archivos**
 
-Para la descarga manual se utilizará la opción de visualización del contenido original (*Raw*) o de descarga disponible en GitHub.
+La consulta manual se realiza mediante la opción de visualización del contenido original (*Raw*) disponible en GitHub, con fines exclusivamente documentales.
 
-Para la descarga automatizada mediante Python se utilizarán las direcciones correspondientes al contenido original de los archivos, siguiendo la siguiente estructura:
+La descarga automatizada se ejecuta desde la raíz del proyecto:
 
-`https://raw.githubusercontent.com/hudl/open-data/{referencia}/data/{ruta_archivo}`
+`python -m src.ingestion.download_statsbomb`
 
-La referencia corresponderá preferentemente al hash del commit seleccionado, con el objetivo de garantizar la reproducibilidad del procedimiento.
+El script realiza las siguientes operaciones:
 
-Los archivos obtenidos se conservarán en su formato original, sin modificaciones, en la capa Bronze del proyecto, respetando las condiciones de utilización establecidas por el proveedor.
+1. Clona el repositorio `https://github.com/hudl/open-data.git` en un directorio temporal, con profundidad 1 (sin historial).
+2. Copia el directorio `data/` en la capa Bronze del proyecto (`data/bronze/statsbomb/`).
+3. Registra el hash del commit descargado en `data/bronze/statsbomb/_source_commit.txt`.
+4. Elimina el directorio temporal y muestra el número de archivos JSON obtenidos.
+
+La adquisición realizada el 28/11/2026 obtuvo **8.977 archivos JSON** (unos 16 GB) correspondientes al commit `4b73468fc5b0f1950f9f66fada70ad3a4f9327cb`.
+
+Los archivos se conservan en su formato original, sin modificaciones, en la capa Bronze, que se excluye del control de versiones mediante `.gitignore`.
+
+El script descarga la última versión disponible de la rama `master` y registra el commit obtenido, pero no permite todavía descargar una versión concreta. Para reproducir exactamente la misma versión debe utilizarse el commit registrado. Los archivos individuales de ese commit pueden consultarse mediante direcciones con la siguiente estructura:
+
+`https://raw.githubusercontent.com/hudl/open-data/{commit}/data/{ruta_archivo}`
+
+La incorporación de la descarga de una versión fijada al procedimiento automatizado queda pendiente.
 
 ##### **E.7. Registro y comprobación de la adquisición**
 
-Durante la adquisición se registrará la siguiente información:
+| Información | Registro actual |
+| --- | --- |
+| URL de procedencia | Definida en el script de descarga. |
+| Hash del commit de referencia | Registrado automáticamente en `_source_commit.txt` y trasladado a cada manifiesto de muestreo. |
+| Identificación y ubicación de los archivos | Estructura original del repositorio dentro de `data/bronze/statsbomb/`. |
+| Resultado de la descarga | El script se detiene si falla la clonación y muestra el número de archivos JSON obtenidos. |
+| Fecha de descarga | Registrada manualmente en la documentación del proyecto (28/11/2026). El script no la registra automáticamente. |
+| Incidencias detectadas | No se registran automáticamente durante la descarga. |
 
-- URL de procedencia.
-- Fecha y hora de descarga.
-- Hash del commit de referencia.
-- Identificación y ubicación de los archivos obtenidos.
-- Resultado de las operaciones de descarga.
-- Incidencias detectadas.
+Las comprobaciones de los archivos se realizan en las fases posteriores:
 
-Asimismo, se comprobará que los archivos descargados existen, no están vacíos, contienen JSON válido y se corresponden con los identificadores de los encuentros seleccionados.
+- El procedimiento de muestreo comprueba que existen los archivos de partidos, eventos y alineaciones de los encuentros seleccionados y se detiene si falta alguno.
+- La lectura de los archivos JSON durante el tratamiento de los datos comprueba que su contenido es válido.
+
+##### **E.8. Selección de la muestra de trabajo**
+
+La descarga automatizada obtiene el repositorio completo. La delimitación de los datos de trabajo se realiza mediante un **manifiesto de muestreo**: un archivo CSV que identifica los partidos seleccionados y referencia sus archivos en Bronze, sin copiar ni modificar los datos originales.
+
+El manifiesto se genera con el script `src/sampling/select_match_sample.py`, que admite dos modos de selección mutuamente excluyentes:
+
+| Modo | Parámetro | Uso |
+| --- | --- | --- |
+| Por partido | `--match-id` | Uno o varios identificadores de partido, separados por comas. |
+| Por jornadas | `--matchweeks` | Una o varias jornadas completas (por ejemplo, `1`, `1-2` o `1,2,5-6`). |
+
+Si no se indica ninguna selección, el script utiliza LaLiga 2015/2016 (`competition_id = 11`, `season_id = 27`) y el partido piloto `3825565`.
+
+Antes de escribir el manifiesto, el script comprueba:
+
+- que los partidos solicitados existen en el archivo de partidos de la temporada;
+- que no hay identificadores de partido duplicados;
+- que los equipos local y visitante son distintos y que ningún equipo aparece dos veces en la misma jornada;
+- en la selección por jornadas, que están representados todos los equipos de la temporada con el número de partidos esperado;
+- que existen los archivos de eventos y alineaciones de cada partido.
+
+Cada fila del manifiesto contiene la competición, la temporada, la jornada, el partido, la fecha y hora, los equipos, el marcador, el estado de los datos, el commit de origen, las rutas relativas a los archivos de Bronze y los indicadores de disponibilidad. El manifiesto es la entrada de las fases posteriores de tratamiento de los datos, de modo que el mismo procedimiento puede aplicarse a muestras mayores sin cambios en el código.
+
+**Muestra piloto**
+
+| Atributo | Valor |
+| --- | --- |
+| Competición y temporada | LaLiga 2015/2016 |
+| Jornada | 1 |
+| Partido | Espanyol – Getafe (`match_id = 3825565`) |
+| Fecha | 22/08/2015 |
+| Manifiesto | `data/samples/laliga_2015_2016_3825565.csv` |
+| Generación | `python -m src.sampling.select_match_sample` |
+
+Se ha optado por un único partido para desarrollar y validar el procedimiento de tratamiento con un volumen reducido y revisable antes de ampliarlo a jornadas completas o a la temporada. El partido incluye situaciones relevantes para la reconstrucción de la participación: un gol, una expulsión por doble amonestación, tres sustituciones por equipo y una salida temporal del terreno de juego seguida de reingreso.
+
+Un único partido no es representativo de la temporada. Sus resultados permiten comprobar el procedimiento, pero no extraer conclusiones generales sobre jugadores o equipos.
 
 #### **F. Requisitos de acceso**
 
@@ -613,11 +671,11 @@ Asimismo, se comprobará que los archivos descargados existen, no están vacíos
 | Requisito | Finalidad |
 | --- | --- |
 | Conexión a internet | Consulta del repositorio y descarga de los archivos. |
-| Navegador web | Consulta documental y descarga manual. |
-| Espacio de almacenamiento | Conservación de los archivos originales. |
-| Python | Ejecución del procedimiento automatizado de adquisición. |
-| Biblioteca HTTP de Python | Realización de las peticiones de descarga. |
-| Biblioteca `json` | Lectura y validación de los archivos JSON. |
+| Navegador web | Consulta documental del repositorio. |
+| Git | Clonación del repositorio de origen. |
+| Espacio de almacenamiento | Unos 16 GB para los archivos originales, más espacio temporal durante la clonación. |
+| Python 3 | Ejecución de los procedimientos de adquisición y muestreo. |
+| Bibliotecas estándar de Python (`subprocess`, `shutil`, `json`, `csv`) | Ejecución de la clonación, copia de los archivos y lectura y escritura de los datos. |
 
 ##### **F.2. Requisitos de autenticación**
 
@@ -1046,13 +1104,13 @@ Por tanto, su frecuencia de generación es **por evento deportivo, a intervalos 
 
 La información relativa a los partidos y las alineaciones se organiza por encuentro, mientras que la información relativa a las competiciones se organiza por temporada.
 
-Según StatsBomb, la temporada seleccionada contiene más de 3.400 eventos por partido, distribuidos entre los 380 encuentros de la competición.
+Según StatsBomb, la temporada seleccionada contiene más de 3.400 eventos por partido, distribuidos entre los 380 encuentros de la competición. La comprobación sobre los archivos descargados confirma esta cifra como valor medio: **1.295.354 eventos**, con una media de 3.408,8 por partido y un rango de 2.614 a 4.326. Por tanto, el número de eventos varía considerablemente entre partidos y no todos superan los 3.400.
 
 #### **Frecuencia de publicación y actualización de la fuente**
 
 La frecuencia de publicación de StatsBomb Open Data es **irregular y no está sujeta a un calendario fijo**. El proveedor publica conjuntos de datos correspondientes a determinadas competiciones, temporadas o selecciones de partidos.
 
-En concreto, los datos de la temporada completa de **LaLiga 2015/2016** fueron **publicados el 28 de junio de 2023.**
+En concreto, los datos de la temporada completa de **LaLiga 2015/2016** fueron **publicados el 28 de junio de 2023.** La referencia documental de esta fecha queda pendiente de enlazar.
 
 La frecuencia de actualización tampoco presenta una periodicidad garantizada. **El proveedor puede incorporar nuevos datos o modificar los existentes, sin establecer un compromiso de actualización diario, semanal, mensual o anual.**
 
@@ -1070,9 +1128,11 @@ El conjunto de datos seleccionado para GameVision AI presenta la siguiente cober
 | **Jornadas** | **38**. |
 | **Partidos** | **380**. |
 | **Cobertura competitiva documentada** | **100 %.** |
+| **Cobertura comprobada en los archivos descargados** | 380 partidos, con sus 380 archivos de eventos y 380 de alineaciones. |
 | Población objetivo | Futbolistas que participaron efectivamente en la competición durante la temporada seleccionada. |
-| Número de futbolistas únicos | Pendiente de cuantificación mediante Python. |
-| Volumen estimado de eventos | Superior a 1.292.000. |
+| Número de futbolistas únicos | **601** futbolistas convocados en las alineaciones, de los cuales **539** registran participación en al menos un partido. |
+| Volumen de eventos | **1.295.354** eventos (media de 3.408,8 por partido). |
+| Datos de seguimiento (*360*) | No disponibles para esta temporada: no existe ningún archivo *three-sixty* de sus partidos. |
 
 #### **Retraso entre el acontecimiento deportivo y su disponibilidad**
 
@@ -1110,6 +1170,10 @@ El archivo de alineaciones contiene, a su vez, tres niveles de granularidad:
 | **Equipo** | Un equipo en un partido. |
 | **Futbolista** | Un futbolista incluido en la alineación de un equipo en un partido. |
 | **Intervalo posicional** | Un intervalo durante el cual un futbolista ocupa una determinada posición deportiva. |
+
+El repositorio incluye también un componente de datos de seguimiento (*three-sixty*), que no se utiliza porque no está disponible para ningún partido de LaLiga 2015/2016.
+
+La descripción de la estructura de este apartado procede de la consulta manual de los archivos del partido **Real Madrid – Sporting de Gijón** (`match_id = 3825739`, jornada 20, 17/01/2016). Este partido se utilizó únicamente para la inspección documental de la fuente. La muestra piloto del procedimiento reproducible es otro partido de la misma competición y temporada (`match_id = 3825565`, apartado E.8). Ambos comparten la misma estructura de archivos y campos.
 
 La **granularidad principal** de los datos deportivos es el **evento individual**, mientras que la **unidad principal de análisis de GameVision AI** es el **futbolista**.
 
@@ -1209,7 +1273,7 @@ Por tanto, **será necesario agregar los eventos deportivos para obtener indicad
 | `possession` | Identificador de posesión | Entero | Código dentro del partido |
 | `possession_team.id` | Identificador del equipo en posesión | Entero | Código |
 | `play_pattern.name` | Patrón de juego | Texto | Categoría nominal |
-| `under_pressure` | Acción bajo presión | Booleano | Verdadero/falso |
+| `under_pressure` | Acción bajo presión | Booleano | Verdadero; el campo se omite cuando no se registra la condición |
 | `pass.recipient.id` | Identificador del receptor del pase | Entero | Código |
 | `pass.length` | Longitud del pase | Decimal | Yardas |
 | `pass.angle` | Ángulo del pase | Decimal | Radianes |
@@ -1234,7 +1298,7 @@ Por tanto, **será necesario agregar los eventos deportivos para obtener indicad
 - **Variables cuantitativas continuas:** duración, longitud, ángulo, coordenadas y probabilidad estimada de gol.
 - **Variables cualitativas nominales:** nombres, posiciones, tipos de eventos y resultados de las acciones.
 - **Variables cualitativas ordinales:** altura del pase.
-- **Variables booleanas:** indicadores que expresan la presencia o ausencia de una característica.
+- **Variables booleanas:** indicadores que expresan la presencia de una característica. En los archivos examinados solo aparecen con valor verdadero: cuando no se registra la característica, el campo se omite en lugar de tomar el valor falso. El significado de su ausencia debe interpretarse campo a campo según la documentación del proveedor.
 - **Variables temporales:** fechas, horas y marcas temporales, almacenadas originalmente como cadenas de texto.
 - **Variables semiestructuradas:** listas y objetos anidados que contienen información adicional.
 
@@ -1266,8 +1330,290 @@ Respecto a la compatibilidad temporal, todos los componentes seleccionados deber
 | `season_id` | 27 |
 | Periodo | Agosto de 2015 – mayo de 2016 |
 
-La consulta de los archivos originales correspondientes al partido `3825739` permite comprobar la correspondencia de los identificadores de partido, equipos y futbolistas entre los diferentes componentes.
+La consulta de los archivos originales correspondientes al partido `3825739` permite comprobar la correspondencia de los identificadores de partido, equipos y futbolistas entre los diferentes componentes. Esta correspondencia se comprueba también de forma automatizada en el tratamiento de la muestra piloto (`3825565`).
 
 Por tanto, **los componentes presentan niveles de granularidad y periodos compatibles para su integración**, siempre que se respeten sus respectivas unidades de registro y se validen las relaciones para evitar duplicidades y errores de agregación.
 
 No se contempla inicialmente la combinación con fuentes externas adicionales.
+
+### Disponibilidad de las variables identificadas
+
+La siguiente tabla contrasta las variables identificadas en el apartado «Identificación de las variables necesarias» con los datos efectivamente obtenidos. Se distinguen cinco situaciones:
+
+- **Disponible:** el dato está registrado en la fuente y se conserva en los datos estructurados de la muestra.
+- **Derivable:** puede calcularse a partir de datos disponibles, una vez definidos los criterios correspondientes.
+- **Solo en origen:** está registrado en los archivos originales, pero no se ha incorporado todavía a los datos estructurados.
+- **Agregación posterior:** requiere combinar varios partidos y corresponde a fases posteriores del proyecto.
+- **No disponible:** la fuente no proporciona el dato.
+
+| Categoría | Disponible | Derivable | Solo en origen | Agregación posterior | No disponible |
+| --- | --- | --- | --- | --- | --- |
+| Identificación (C01) | VAR-001 a VAR-003, VAR-006 a VAR-010 | VAR-011 | — | — | VAR-004, VAR-005 |
+| Contexto competitivo y del encuentro (C02) | VAR-012 a VAR-024 | VAR-025, VAR-026 | — | — | — |
+| Posición y función (C02) | VAR-027, VAR-028, VAR-030 | VAR-034, VAR-035 | VAR-029, VAR-031 a VAR-033 | — | — |
+| Participación (C02) | VAR-036, VAR-040, VAR-041 | — | VAR-037 a VAR-039 | VAR-042 a VAR-044 | — |
+| Rendimiento (C03) | VAR-045 a VAR-054, VAR-056, VAR-058 a VAR-063, VAR-065 a VAR-069, VAR-074 a VAR-082, VAR-084 a VAR-086 | VAR-055, VAR-057, VAR-064, VAR-070 a VAR-073, VAR-083, VAR-087 a VAR-090 | — | — | — |
+| Comportamiento espacial y temporal (C04) | VAR-091 a VAR-095, VAR-099 a VAR-104 | VAR-096 a VAR-098, VAR-105, VAR-106 | — | — | — |
+| Contexto táctico y situacional (C04) | VAR-107 a VAR-111, VAR-114 | VAR-112, VAR-113 | — | — | — |
+
+Observaciones:
+
+- **VAR-004 y VAR-005.** Las alineaciones de LaLiga 2015/2016 no incluyen la fecha de nacimiento de los futbolistas; solo los registros de entrenadores la contienen. La edad no puede obtenerse de la fuente seleccionada y requeriría una fuente adicional, sujeta a la evaluación de su necesidad, condiciones de uso y protección de datos.
+- **VAR-006.** La fuente registra un país asociado al futbolista (`country`), que no equivale necesariamente a su nacionalidad.
+- **VAR-029 y VAR-031 a VAR-033.** Los intervalos posicionales se encuentran en los archivos de alineaciones. Actualmente, los datos estructurados solo conservan el número de intervalos de cada jugador y la posición registrada en cada evento (VAR-030).
+- **VAR-037 a VAR-039.** Los momentos de entrada y salida se reconstruyen a partir de los eventos para calcular los minutos disputados (VAR-041), pero no se conservan como variables. Los motivos de inicio y finalización de cada intervalo posicional permanecen en los archivos de alineaciones.
+- **VAR-082.** Las tarjetas se obtienen de los eventos de faltas y conducta antideportiva. Las tarjetas registradas en las alineaciones no se han incorporado.
+- **VAR-110 y demás indicadores booleanos.** Solo se registran cuando la condición es verdadera (apartado «Consideraciones sobre los tipos y unidades de las variables»).
+- **VAR-111.** La formación táctica solo se registra en los eventos de alineación inicial y de cambio táctico, no en cada acción.
+- **Calidad y cobertura (VAR-115 a VAR-126) y procedencia (VAR-127 a VAR-142).** Son metadatos y controles que se documentan en este documento y en los registros de ejecución del tratamiento de los datos, no variables de los conjuntos deportivos. La fecha de extracción (VAR-132) no se registra automáticamente durante la descarga (apartado E.7).
+
+Las variables clasificadas como derivables requieren definir y documentar sus criterios de cálculo (por ejemplo, qué se considera pase completado, acción progresiva o disparo a portería) antes de su incorporación.
+
+## **EDA básico e inspección de calidad**
+
+### **Alcance de los análisis**
+
+El tratamiento de los datos se ha realizado en dos niveles con finalidades distintas:
+
+| Nivel | Datos analizados | Finalidad | Evidencia |
+| --- | --- | --- | --- |
+| **Auditoría global del catálogo** | Todo el repositorio descargado: 4.235 partidos de todas las competiciones publicadas. | Diagnosticar problemas estructurales de la fuente y definir y probar las reglas de limpieza sobre la mayor variedad posible de casos. | [`notebooks/01_data_audit.ipynb`](../../notebooks/01_data_audit.ipynb) |
+| **Procesamiento de la muestra piloto** | LaLiga 2015/2016, partido `3825565` (apartado E.8). | Aplicar las reglas mediante un pipeline reproducible, validar la capa Silver y explorar su contenido. | [`src/silver/`](../../src/silver/) y [`notebooks/02_silver_eda.ipynb`](../../notebooks/02_silver_eda.ipynb) |
+
+La auditoría abarca todo el catálogo, aunque el alcance del proyecto sea LaLiga 2015/2016, porque varios problemas son poco frecuentes (prórrogas, tandas de penaltis, cierres de periodo contradictorios o salidas definitivas incoherentes) y no aparecerían en una muestra reducida. Las reglas resultantes son, por tanto, aplicables a cualquier ampliación de la muestra.
+
+El notebook de auditoría es una herramienta de diagnóstico y de prototipado de reglas. El procedimiento reproducible que genera la capa Silver es el código de `src/`; el notebook no produce ficheros de salida.
+
+### **A. Auditoría global del catálogo de StatsBomb**
+
+La tabla resume los controles aplicados y sus resultados. Las secciones indicadas corresponden al notebook de auditoría.
+
+| Control (sección) | Resultado | Interpretación |
+| --- | --- | --- |
+| Unicidad y nulos de `match_id` (§2.2) | 3.961 partidos en el catálogo, sin duplicados ni nulos. | Sin problemas. |
+| Correspondencia entre partidos, eventos y alineaciones (§3.1–3.2) | Todos los partidos tienen eventos y alineaciones, pero existen 274 archivos de eventos y alineaciones sin metadatos de partido. | **Error de la fuente**: pérdida de metadatos en el catálogo, no de información deportiva. |
+| Recuperación histórica de metadatos (§4) | 272 partidos de la Bundesliga 2015/2016 y 2 partidos aislados recuperados de versiones anteriores del repositorio; marcadores contrastados con los eventos, sin discrepancias. | Error corregido con evidencia de la propia fuente. No afecta a LaLiga 2015/2016. |
+| Perfil de nulos del catálogo (§5.1–5.2) | Fechas válidas (1958–2025). Los nulos se concentran en campos no aplicables, como el grupo de competición en ligas regulares. | **Valores ausentes válidos**: no se imputan. |
+| Cobertura de datos de seguimiento (§5.3) | 426 de 4.235 partidos (10,06 %), ninguno de LaLiga 2015/2016. | Limitación de cobertura: se excluyen del alcance. |
+| Duración de los periodos (§7.2–7.4) | 8.572 periodos; 36 con dos cierres distintos, con una diferencia máxima de 1,773 s. | Inconsistencia menor: se adopta el cierre más tardío. |
+| Duraciones atípicas (§7.5) | 85 periodos de 79 partidos fuera de los umbrales de revisión. | **Valores poco habituales** que pueden ser válidos: se marcan, no se eliminan. |
+| Incidencias de vídeo (§7.6–7.7) | 50 partidos con inicio tardío o final prematuro del vídeo; 122 partidos señalados para revisión en total. | Posible cobertura incompleta: se marcan. |
+| Intervalos posicionales (§6, §8.2) | 93.323 intervalos sin final (`Final Whistle`) y 227 intervalos con el reloj invertido. | Los minutos no se calculan a partir de las alineaciones, sino de los eventos. |
+| Tiempos fuera del periodo (§10.1–10.3) | 5 acciones de participación: 4 superan el final en menos de 1 s y 1 es una sanción posterior al final del partido (1,515 s). | Imprecisión del reloj frente a evento posterior al juego: reglas distintas para cada caso. |
+| Secuencias de participación (§10.4–11) | 12 de 121.214 secuencias jugador-partido incoherentes. | **Errores de registro**: corregidos en dos rondas con evidencia de las acciones de juego y de las alineaciones. |
+| Participación colectiva (§12.2) | 8.470 pares equipo-partido con 11 titulares y sin exceso de minutos agregados. | Sin problemas tras la limpieza. |
+
+Estas conclusiones dan lugar a las reglas de limpieza del pipeline. El balance completo de la auditoría se encuentra en la sección 13 del notebook.
+
+**Limitación de reproducibilidad:** la sección 4 del notebook consulta el historial del repositorio de origen mediante la API pública de GitHub, por lo que depende de la conexión y de la disponibilidad de esa API.
+
+### **B. Inspección de calidad de la muestra piloto**
+
+Sobre los archivos originales del partido piloto se han realizado los siguientes controles, implementados en el pipeline:
+
+| Control | Resultado | Interpretación |
+| --- | --- | --- |
+| Dimensiones de origen | 3.296 eventos (36 atributos de primer nivel y 114 atributos distintos al desplegar los anidados) y 2 alineaciones de 18 convocados. | Estructura anidada no tabular: requiere aplanado. |
+| Identificadores duplicados | 0 eventos, jugadores o alineaciones duplicados. | No es necesaria la deduplicación. |
+| Nulos en campos obligatorios | 0. | Sin problemas. |
+| Eventos sin jugador | 14 eventos de control del partido (`Half Start`, `Half End`, `Starting XI`, `Tactical Shift`, `Referee Ball-Drop`). | **Nulo válido**: no son acciones de un jugador. |
+| Columnas sin valores | 37 de las 165 columnas de eventos están vacías. | **Válido**: corresponden a tipos de evento que no se producen en este partido. |
+| Indicadores booleanos | Solo contienen verdadero o nulo. | No se imputa el valor falso (apartado «Consideraciones sobre los tipos y unidades de las variables»). |
+| Tiempos fuera del periodo | 0. | Sin problemas. |
+| Retrocesos del reloj entre eventos consecutivos | 1. | **Valor poco habitual**: se marca y se conserva. |
+| Duración e incidencias de vídeo | 94,04 minutos en 2 periodos, sin cierres contradictorios ni incidencias de vídeo. | Sin problemas. |
+| Marcador | Los goles registrados en los eventos reproducen el 1–0 del partido. | Coherencia entre componentes. |
+| Convocados sin intervalos posicionales | 8 de 36. | **Válido**: suplentes no utilizados (0 minutos). |
+
+## **Pipeline de limpieza con Python**
+
+### **Organización del pipeline**
+
+| Fase | Implementación | Función |
+| --- | --- | --- |
+| Adquisición | [`src/ingestion/download_statsbomb.py`](../../src/ingestion/download_statsbomb.py) | Copia de los datos originales en Bronze (apartado E.6). |
+| Selección de la muestra | [`src/sampling/select_match_sample.py`](../../src/sampling/select_match_sample.py) | Generación del manifiesto (apartado E.8). |
+| Carga | [`src/silver/io.py`](../../src/silver/io.py) | Lectura del manifiesto y de los JSON de Bronze desde rutas documentadas, sin modificarlos. |
+| Transformación | [`src/silver/structural.py`](../../src/silver/structural.py), [`src/silver/events.py`](../../src/silver/events.py), [`src/silver/participation.py`](../../src/silver/participation.py) | Construcción de las tablas, tipado, reloj continuo y cálculo de minutos. |
+| Validación | [`src/silver/validation.py`](../../src/silver/validation.py) | 49 comprobaciones; el pipeline se detiene si alguna falla. |
+| Salida | [`src/silver/build_silver.py`](../../src/silver/build_silver.py) | Escritura de los Parquet y del registro de ejecución `run_info.json`. |
+
+Ejecución desde la raíz del proyecto, con las dependencias de [`requirements.txt`](../../requirements.txt):
+
+```bash
+python -m src.ingestion.download_statsbomb
+python -m src.sampling.select_match_sample
+python -m src.silver.build_silver --manifest data/samples/laliga_2015_2016_3825565.csv
+python -m unittest tests.test_silver_structural tests.test_silver_rules
+```
+
+La salida se escribe en `data/silver/laliga_2015_2016_3825565/`, cuyo nombre deriva del manifiesto. Al igual que Bronze, la capa Silver se excluye del control de versiones y se regenera con estos comandos.
+
+### **Transformaciones y decisiones de limpieza**
+
+| Problema identificado | Transformación | Justificación |
+| --- | --- | --- |
+| Estructura JSON anidada | Aplanado en tablas con una fila por registro y columnas en `snake_case` (por ejemplo, `pass.end_location` pasa a `pass_end_x`, `pass_end_y`). | La estructura anidada no permite el análisis tabular ni la carga en SQL. |
+| Coordenadas en listas | Separación en columnas `x`, `y` y, cuando existe, `z`. | Permite filtrar y agregar por ubicación. |
+| Tipos inferidos de forma inconsistente: identificadores como decimales por los nulos y fechas como texto (auditoría, §1.5) | Tipos explícitos: enteros con nulos (`Int64`), fechas, texto (`string`) y booleanos. | Garantiza tipos estables entre ejecuciones y muestras. |
+| Columnas que dependen del tipo de evento | Esquema estable: se crean todas las columnas catalogadas aunque estén vacías; los campos no catalogados se conservan con su tipo inferido. | Las muestras distintas producen la misma estructura y no se pierde información nueva. |
+| Listas y estructuras complejas | `related_event_ids` como lista; posiciones de los jugadores en los tiros y alineaciones tácticas como texto JSON. | Conserva el detalle sin multiplicar las filas. |
+| Reloj reiniciado en cada periodo (auditoría, §7.1) | Reloj continuo: segundos dentro del periodo (`local_seconds`) y segundos transcurridos desde el inicio del partido (`elapsed_seconds`), calculados con el desplazamiento acumulado de los periodos anteriores. | Permite medir intervalos que abarcan varios periodos. |
+| Cierres de periodo contradictorios | Duración del periodo a partir de los eventos `Half End`, con el cierre más tardío en caso de discrepancia. | Evita truncar el final observado; diferencias inferiores a 2 s. |
+| Tiempos que superan el final del periodo | Tolerancia de 1 s, solo para excesos positivos y solo en el cálculo de minutos. En `events` se marcan (`timestamp_valid`, `timestamp_excess_seconds`) y se conserva el valor original. | Distingue una imprecisión del reloj de un error. |
+| Sanciones posteriores al final del partido | Las tarjetas que superan el final en más de 1 s se excluyen del cálculo de minutos, pero se conservan en `events`. | No representan tiempo de juego. |
+| Intervalos posicionales incompletos o invertidos | Los minutos se reconstruyen mediante una máquina de estados sobre los eventos de participación (titularidad, sustituciones, salidas temporales y definitivas, reingresos y expulsiones). | Las alineaciones no permiten un cálculo fiable; no se imputan 90 minutos. |
+| Secuencias de participación incoherentes | Dos rondas de corrección limitadas a los casos afectados, con el motivo registrado en `run_info.json`. | Cada corrección se apoya en evidencia de la propia fuente. |
+| Jugadores y equipos repetidos entre partidos | Deduplicación por identificador; si los atributos difieren, el pipeline se detiene. | Evita elegir un valor arbitrario. |
+| Convocados sin participación | Se conservan con 0 minutos, solo cuando no existe una entrada confirmada. | Distingue «no jugó» de «dato ausente». |
+
+### **Limpieza no aplicada**
+
+- **Eliminación de duplicados:** no se han detectado claves duplicadas, por lo que no se elimina ningún registro.
+- **Imputación de valores ausentes:** los nulos corresponden a atributos no aplicables (columnas de otros tipos de evento, eventos de control sin jugador o indicadores no registrados), por lo que no se imputan.
+- **Eliminación de registros o partidos:** no se elimina ningún registro. Los partidos con incidencias se conservan con sus indicadores de calidad (`late_video_start`, `early_video_end`, `duration_anomaly`, `needs_review`).
+- **Tratamiento de valores atípicos:** las duraciones o volúmenes poco habituales pueden ser válidos, por lo que se marcan sin recortarlos.
+- **Normalización de categorías:** las categorías proceden de los catálogos de StatsBomb, que asignan a cada valor un identificador y un nombre, por lo que se conservan sus valores originales.
+
+### **Construcción de las siete tablas Silver**
+
+| Tabla | Grano (una fila por…) | Clave | Filas | Columnas | Contenido |
+| --- | --- | --- | ---: | ---: | --- |
+| `competitions` | competición y temporada | `competition_id`, `season_id` | 1 | 12 | Competición, temporada, país, categoría y disponibilidad. |
+| `matches` | partido | `match_id` | 1 | 24 | Fecha, equipos, marcador, fase, estadio, árbitro, versión de los datos y commit de origen. |
+| `teams` | equipo | `team_id` | 2 | 5 | Nombre, categoría y país. |
+| `players` | futbolista | `player_id` | 36 | 5 | Nombre, alias y país. |
+| `lineups` | convocado y partido | `match_id`, `team_id`, `player_id` | 36 | 6 | Dorsal, titularidad y número de intervalos posicionales. |
+| `events` | evento | `match_id`, `event_id` | 3.296 | 165 | Atributos comunes y específicos de cada tipo de evento, coordenadas y reloj continuo. |
+| `player_minutes` | convocado y partido | `match_id`, `team_id`, `player_id` | 36 | 19 | Participación, segundos y minutos, duración del partido, validez de la secuencia e indicadores de calidad. |
+
+Las tablas forman una estructura relacional enlazada por `match_id`, `team_id`, `player_id` y `competition_id`/`season_id`. `events` y `player_minutes` contienen el detalle por acción y por jugador-partido, que es el que necesita el análisis del rendimiento individual. `lineups` y `player_minutes` comparten el mismo grano.
+
+`run_info.json` registra el manifiesto y su huella SHA-256, el commit de origen, las filas y columnas de cada tabla, la duración de cada partido, las correcciones aplicadas, las validaciones superadas y las versiones de Python, pandas y pyarrow.
+
+La capa Silver no incluye las agregaciones ni la integración de varias fuentes, que corresponden a la capa Gold (Actividad 2). Los entrenadores, presentes en los archivos de partidos, no se incorporan por no ser necesarios para el análisis.
+
+## **Validaciones y pruebas**
+
+### **Validaciones del pipeline**
+
+El pipeline ejecuta 49 comprobaciones sobre las tablas construidas y se detiene si alguna falla. En la muestra piloto se superan todas.
+
+| Grupo | Nº | Comprobaciones |
+| --- | ---: | --- |
+| Estructurales | 21 | Unicidad de las cinco claves primarias, campos obligatorios, seis relaciones entre tablas, equipos distintos y marcadores no negativos, un único equipo por jugador y partido, presencia de ambos equipos, 11 titulares por equipo y dorsales únicos. |
+| Eventos | 15 | Claves únicas, campos obligatorios, relaciones con partidos, equipos y jugadores, reloj no negativo, coherencia del minuto y segundo con el timestamp (±1 s), índice de eventos contiguo, retrocesos del reloj marcados, eventos relacionados existentes, identificación de la tanda de penaltis y marcador reproducido a partir de los goles. |
+| Minutos de participación | 13 | Clave única, campos obligatorios, relaciones con las demás tablas, cobertura exacta de los convocados, coherencia de los indicadores de participación, 0 minutos para los no participantes, minutos entre 0 y la duración del partido, secuencias inválidas marcadas, correcciones con motivo, al menos 11 jugadores con minutos por equipo, suma de minutos por equipo no superior a 11 veces la duración y duración estable del partido. |
+
+### **Pruebas automatizadas**
+
+Las 34 pruebas automatizadas se superan:
+
+| Archivo | Pruebas | Contenido |
+| --- | ---: | --- |
+| [`tests/test_silver_structural.py`](../../tests/test_silver_structural.py) | 11 | Construcción de las tablas estructurales del piloto y detección de errores por el validador. |
+| [`tests/test_silver_rules.py`](../../tests/test_silver_rules.py) | 23 | Reloj continuo y tolerancia, máquina de estados, correcciones, aplanado de eventos, casos del piloto y detección de errores. |
+
+Las pruebas verifican también dos casos del piloto calculados manualmente: la expulsión por doble amonestación de Santiago Vergini (4.869,084 s) y la salida temporal de 20 s de Álvaro González, seguida de su reingreso y sustitución (4.588,308 s).
+
+### **Reutilización y regresión**
+
+| Prueba | Muestra | Resultado |
+| --- | --- | --- |
+| Escalabilidad | LaLiga 2015/2016, jornadas 1 y 2 (`--matchweeks 1-2`): 20 partidos, 66.623 eventos y 719 convocados. | 49 validaciones superadas, 0 secuencias inválidas, sin cambios en el código. |
+| Regresión frente a la auditoría | 15 partidos de 10 competiciones con los casos límite de la auditoría (prórroga, tolerancias, sanción posterior y secuencias incoherentes). | 12 correcciones; los 11 minutos corregidos coinciden al milisegundo con el notebook; 49 validaciones superadas. |
+
+La prueba de regresión utilizó un manifiesto temporal que no se conserva en el repositorio.
+
+## **Comparación antes y después**
+
+### **Muestra piloto: de Bronze a Silver**
+
+| Aspecto | Bronze (antes) | Silver (después) |
+| --- | --- | --- |
+| Formato | 4 archivos JSON anidados (competiciones, partidos de la temporada, eventos y alineaciones del partido). | 7 tablas Parquet y un registro de ejecución. |
+| Partidos | 380 en el archivo de la temporada. | 1 (selección del manifiesto). |
+| Eventos | 3.296 registros con 114 atributos distintos al desplegar los anidados. | 3.296 filas y 165 columnas tipadas (incluidas las del reloj continuo). |
+| Convocados | 36 jugadores anidados en 2 alineaciones. | 36 en `players`, `lineups` y `player_minutes`. |
+| Registros eliminados | — | 0. |
+| Duplicados | 0. | 0. |
+| Nulos en campos obligatorios | 0. | 0. |
+| Tipos | Inferidos por el lector de JSON. | Explícitos y estables. |
+| Tiempos | Reloj reiniciado en cada periodo. | Reloj continuo; 0 tiempos fuera del periodo y 1 retroceso marcado. |
+| Minutos jugados | No disponibles. | 28 jugadores con minutos (17,17 a 94,04) y 8 con 0 minutos; 0 secuencias inválidas y 0 correcciones. |
+| Validaciones | — | 49 superadas. |
+
+El partido piloto no presentaba errores que requiriesen corrección. Los cambios entre Bronze y Silver son, por tanto, de estructura, tipado y derivación de variables (reloj y minutos), no de reparación de datos. Las reglas de corrección se han ejercitado con los casos de la auditoría global y en la prueba de regresión.
+
+### **Catálogo global**
+
+| Aspecto | Antes | Después |
+| --- | --- | --- |
+| Partidos con metadatos | 3.961 | 4.235 (274 recuperados) |
+| Periodos sin duración determinada | 36 | 0 |
+| Tiempos de participación fuera del periodo | 5 | 0 (4 corregidos por tolerancia y 1 sanción excluida del cálculo) |
+| Secuencias de participación inválidas | 12 | 0 |
+| Partidos con incidencias de vídeo o duración | 122 | 122, conservados y marcados |
+
+La recuperación de metadatos se realizó en el notebook de auditoría y no se ha incorporado al pipeline, ya que no afecta a LaLiga 2015/2016.
+
+## **EDA descriptivo de la muestra piloto**
+
+El análisis exploratorio de las siete tablas del partido piloto se encuentra en [`notebooks/02_silver_eda.ipynb`](../../notebooks/02_silver_eda.ipynb). Es descriptivo: con un único partido no se realiza inferencia ni se valoran jugadores o equipos.
+
+| Aspecto (sección del notebook) | Resultado | Implicación |
+| --- | --- | --- |
+| Estructura (§1) | `events` es ancha y dispersa: cada familia de columnas solo se rellena en su tipo de evento. Jugador, ubicación y posición están presentes en el 100 % de los eventos de juego. | Las métricas deben calcularse filtrando primero por tipo de evento. |
+| Indicadores booleanos (§1) | De 63 indicadores, ninguno contiene falso. `under_pressure` es verdadero en 717 eventos de juego (21,9 %) y nulo en 2.553. | El significado de la ausencia debe definirse campo a campo. |
+| Contexto (§2) | Espanyol 1–0 Getafe, gol en el minuto 2 y expulsión visitante; 94,04 minutos reales. | Normalizar con 90 minutos nominales sobrestimaría las tasas por 90. |
+| Tipos de evento (§3) | Pases, recepciones y conducciones suman el 74,6 % de los eventos; solo hay 18 tiros y 31 regates. | Las acciones escasas solo serán informativas al agregar muchos partidos. |
+| Minutos (§4) | 28 de 36 convocados participan, con entre 17 y 94 minutos. | Es necesario fijar un umbral mínimo de minutos para las tasas por 90. |
+| Pases (§5) | 74,3 % de pases completados; el porcentaje disminuye en los pases más largos. | La precisión debe interpretarse junto con el perfil de pase y la posición. |
+| Tiros (§6) | Getafe 1,35 xG sin goles; Espanyol 0,29 xG y un gol. El 55,6 % de los tiros está enlazado con el pase previo. | Los enlaces entre eventos permiten atribuir la creación de ocasiones. |
+| Síntesis por jugador (§7) | La combinación de `events` y `player_minutes` produce un registro jugador-partido coherente: los 28 jugadores con minutos tienen eventos y los 8 sin minutos no tienen ninguno. | Confirma la base necesaria para la capa Gold. |
+
+Las propuestas de diseño para la capa Gold derivadas del EDA se recogen en la sección 8 del notebook y deberán contrastarse con una muestra mayor.
+
+## **Resultados y conclusiones**
+
+### **Resultados**
+
+- Se ha confirmado el acceso a una fuente real, abierta y documentada, y se ha conservado una copia original con el commit de referencia.
+- La temporada seleccionada está completa: 380 partidos con eventos y alineaciones.
+- La auditoría global ha identificado los problemas de la fuente que afectan al cálculo del tiempo de juego y ha definido reglas de limpieza justificadas para cada uno.
+- El pipeline genera las siete tablas Silver del piloto sin eliminar registros, supera las 49 validaciones y las 34 pruebas, y se ha aplicado sin cambios a 20 partidos y a los casos límite de la auditoría.
+- El EDA confirma que los datos permiten construir, para cada jugador y partido, sus acciones y su tiempo de juego real, que son la base de los indicadores de rendimiento individual.
+
+### **Limitaciones y posibles sesgos**
+
+- **Temporalidad:** la temporada 2015/2016 tiene más de diez años de antigüedad, por lo que los resultados describen jugadores y contextos históricos y no sirven para un scouting actual.
+- **Cobertura:** una única competición y temporada. Las comparaciones se limitan a jugadores de LaLiga y no son extrapolables a otras ligas.
+- **Muestra piloto:** un único partido con un contexto particular (gol temprano y expulsión), no representativo de la temporada. La capa Silver solo se ha generado para este partido y para pruebas de hasta 20 partidos.
+- **Variables no disponibles:** fecha de nacimiento y edad (apartado «Disponibilidad de las variables identificadas») y datos de seguimiento (*360*).
+- **Variables aún no incorporadas a Silver:** detalle de los intervalos posicionales y tarjetas registradas en las alineaciones.
+- **Reglas no ejercitadas:** ninguna muestra procesada por el pipeline contiene una tanda de penaltis.
+- **Diagnóstico intermedio:** las tablas de periodos, intervalos y correcciones no se materializan; su información relevante se conserva en `player_minutes` y `run_info.json`.
+- **Adquisición:** el script de descarga no permite fijar la versión descargada ni registra la fecha de descarga (apartado E.7).
+
+### **Viabilidad del proyecto**
+
+Los datos de StatsBomb Open Data **son adecuados para la idea del proyecto**: proporcionan el detalle por acción, la ubicación, el contexto y el tiempo de juego necesarios para construir indicadores de rendimiento individual normalizados y comparables entre jugadores. La mayor parte de las variables identificadas está disponible o puede derivarse.
+
+GameVision AI mantiene su objetivo: un producto orientado al análisis del rendimiento individual de futbolistas para el scouting. Los datos históricos de LaLiga 2015/2016 permiten **desarrollar y evaluar un prototipo** completo de ese producto: indicadores, comparaciones entre jugadores, modelos e interfaz. Las principales restricciones son la antigüedad de la temporada y la ausencia de la edad de los jugadores. Ninguna impide desarrollar el prototipo, pero su **aplicación al scouting actual requeriría datos actualizados**, de temporadas recientes y con la información de edad, procedentes de esta u otra fuente cuyas condiciones de uso lo permitan.
+
+Cambios propuestos sobre el alcance:
+
+- Ampliar la capa Silver a la temporada completa, ya comprobada técnicamente con 20 partidos, como paso previo a la capa Gold.
+- Diseñar el pipeline y las métricas de forma independiente de la temporada, de modo que puedan aplicarse a datos más recientes sin cambios de código.
+- Excluir del prototipo las funcionalidades que dependan de la edad o de los datos de seguimiento hasta disponer de una fuente que los proporcione.
+
+### **Problemas pendientes**
+
+| Problema | Acción prevista |
+| --- | --- |
+| Descarga de una versión fijada y registro automático de la fecha de descarga | Ampliar el script de adquisición. |
+| Intervalos posicionales y tarjetas de las alineaciones fuera de Silver | Incorporarlos si las métricas de la capa Gold los requieren. |
+| Criterios de cálculo de las variables derivables | Definirlos y documentarlos en la Actividad 2. |
+| Tratamiento de los nulos de los indicadores booleanos | Definirlo campo a campo antes de su uso en métricas. |
+| Generación de Silver para la temporada completa | Ejecutar el pipeline con un manifiesto de las 38 jornadas. |
+| Adecuación de las salidas de los notebooks y de las tablas Silver a la política de publicación y protección de datos | Revisarla de acuerdo con los apartados «Condiciones de uso» y «Protección y privacidad». |
