@@ -1,4 +1,4 @@
-"""Load a sampled StatsBomb manifest into pandas DataFrames."""
+"""Carga en DataFrames de pandas los datos de StatsBomb referenciados por un manifiesto de muestra."""
 
 from __future__ import annotations
 
@@ -23,10 +23,10 @@ def _resolve_path(path_value: str) -> Path:
 
 
 def load_sample(manifest_path: str | Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Load matches, events and lineups referenced by a sample manifest.
+    """Carga los partidos, eventos y alineaciones referenciados por un manifiesto de muestra.
 
-    Returns:
-        Tuple of (matches_df, events_df, lineups_df) related by match_id.
+    Devuelve:
+        Tupla (matches_df, events_df, lineups_df) relacionada por match_id.
     """
     manifest_path = Path(manifest_path)
     with manifest_path.open(encoding="utf-8", newline="") as handle:

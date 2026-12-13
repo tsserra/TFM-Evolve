@@ -1,0 +1,2 @@
+competition_id,competition_name,season_id,season_name,match_week,match_id,match_date,kick_off,home_team_id,home_team_name,away_team_id,away_team_name,home_score,away_score,match_status,match_status_360,source_commit,match_path,events_path,lineups_path,events_available,lineups_available
+11,La Liga,27,2015/2016,1,3825565,2015-08-22,18:30:00.000,214,Espanyol,216,Getafe,1,0,available,unscheduled,4b73468fc5b0f1950f9f66fada70ad3a4f9327cb,data/bronze/statsbomb/matches/11/27.json,data/bronze/statsbomb/events/3825565.json,data/bronze/statsbomb/lineups/3825565.json,True,True

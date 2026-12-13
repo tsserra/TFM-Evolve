@@ -1,8 +1,16 @@
-# TFM - EVOLVE
+# GameVision AI
 
-Proyecto transversal del Máster de Data Science e Inteligencia Artificial (2026-2027).
+Proyecto transversal (TFM) del Máster de Data Science e Inteligencia Artificial de EVOLVE (2026-2027).
 
-## Integrantes
+GameVision AI es un producto de analítica deportiva orientado al **análisis del rendimiento individual de futbolistas para el scouting**.
+
+- **Problema:** comparar futbolistas de forma objetiva es difícil cuando sus minutos, posiciones y contextos de juego son distintos.
+- **Usuario:** analista de scouting.
+- **Objetivo:** transformar datos de eventos de partidos en indicadores de rendimiento individual comparables, normalizados por tiempo de juego y contextualizados por posición y situación del encuentro.
+
+El prototipo se desarrolla con datos históricos de [StatsBomb Open Data](https://github.com/hudl/open-data) (LaLiga 2015/2016). Su aplicación al scouting actual requeriría datos actualizados.
+
+## Equipo
 
 | Nombre | Usuario de GitHub |
 |---|---|
@@ -13,81 +21,74 @@ Proyecto transversal del Máster de Data Science e Inteligencia Artificial (2026
 
 ## Estado del proyecto
 
-**Exploración de ideas**
+**Idea seleccionada:** GameVision AI. Las otras propuestas de la Actividad 0, BusMatch y ReIngreso 30, se describen en [`00_ideas.md`](docs/entregas/00_ideas.md).
 
-Actualmente, GameVision AI se está evaluando como candidata provisional
-en la Actividad 1: fuentes de datos, EDA y limpieza.
+**Actividad 1 completada:**
 
-El objetivo de esta fase es comprobar la disponibilidad, calidad
-y viabilidad de los datos antes de la selección definitiva del producto.
+- Adquisición automatizada de la fuente, con registro de la versión descargada.
+- Auditoría de calidad de todo el catálogo de StatsBomb.
+- Pipeline de limpieza que genera la capa Silver (7 tablas) de la muestra piloto, con 49 validaciones y 34 pruebas automatizadas.
+- EDA descriptivo de la muestra piloto y conclusiones de viabilidad.
 
-## Propuestas de producto
+**Siguiente paso:** modelo de datos, SQL y capa Gold (Actividad 2).
 
-### 1. BusMatch
+## Entregas
 
-Plataforma de análisis de movilidad que identifica oportunidades de nuevas rutas de transporte colectivo y genera informes comerciales para empresas de autobuses.
+| Actividad | Documento | Evidencias |
+|---|---|---|
+| 0. Equipos, ideas de producto y repositorio | [`00_ideas.md`](docs/entregas/00_ideas.md) | — |
+| 1. Python: fuentes de datos, EDA y limpieza | [`01_python.md`](docs/entregas/01_python.md) | [Auditoría](notebooks/01_data_audit.ipynb) · [EDA](notebooks/02_silver_eda.ipynb) · [Pipeline](src/) · [Pruebas](tests/) · [Datos](data/README.md) |
 
-### 2. ReIngreso 30
+## Arquitectura
 
-Sistema inteligente de predicción de reingresos hospitalarios mediante inteligencia artificial. Estima el riesgo de reingreso a 30 días y proporciona predicciones explicables para apoyar las decisiones de los profesionales sanitarios.
-
-### 3. GameVision AI
-
-Plataforma de análisis del rendimiento futbolístico y predicción de resultados mediante inteligencia artificial. Permite comparar jugadores y equipos y estimar las probabilidades de victoria, empate o derrota.
-
-## Documentación
-
-- [Actividad 0 - Ideas de producto](docs/entregas/00_ideas.md)
-- [Documentación de datos](data/README.md)
-
-## Inicialización del proyecto
-
-Una vez clonado el repositorio, seguir los siguientes pasos
-desde la raíz del proyecto.
-
-### Requisitos previos
-
-- Python 3.
-- Git.
-- Conexión a Internet.
-- Espacio disponible en disco.
-
-### 1. Crear y activar el entorno virtual
-
-En Linux o WSL:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
+```text
+StatsBomb Open Data ─► Bronze ─► Manifiesto de muestra ─► Silver ─► Gold
+                     JSON original   (partidos)          7 tablas    (Actividad 2)
+                                                         Parquet
 ```
 
-### 2. Instalar las dependencias
-
-```bash
-python -m pip install -r requirements.txt
+```text
+.
+├── data/                  # Capas de datos y guía de reproducción (data/README.md)
+│   ├── bronze/            # Datos originales (no versionados)
+│   ├── samples/           # Manifiestos de muestra
+│   ├── silver/            # Tablas limpias y validadas (no versionadas)
+│   └── gold/              # Datos integrados y agregados (pendiente)
+├── docs/entregas/         # Documentos de cada actividad
+├── notebooks/             # Auditoría de calidad y EDA
+├── src/
+│   ├── ingestion/         # Descarga de la fuente
+│   ├── sampling/          # Selección y carga de la muestra
+│   └── silver/            # Pipeline de limpieza y validación
+├── tests/                 # Pruebas automatizadas
+└── requirements.txt       # Dependencias
 ```
 
-### 3. Descargar los datos de origen
+## Instalación y ejecución
+
+**Requisitos:** Python 3.11 o superior, Git y unos 16 GB de espacio libre en disco.
 
 ```bash
-python -m src.ingestion.download_statsbomb
+python -m venv .venv
+source .venv/bin/activate        # Linux / macOS
+.venv\Scripts\activate           # Windows
+pip install -r requirements.txt
 ```
 
-Este proceso automatiza la descarga de StatsBomb Open Data
-y almacena los datos originales en la capa Bronze:
+Desde la raíz del repositorio:
 
-`data/bronze/statsbomb/`
+```bash
+python -m src.ingestion.download_statsbomb                                              # Datos originales
+python -m src.sampling.select_match_sample                                              # Muestra piloto
+python -m src.silver.build_silver --manifest data/samples/laliga_2015_2016_3825565.csv  # Capa Silver
+python -m unittest tests.test_silver_structural tests.test_silver_rules                 # Pruebas
+```
 
-La descarga inicial ocupa aproximadamente 16 GB, aunque
-durante la ejecución se necesita espacio adicional para
-almacenar temporalmente el repositorio de origen.
+Los notebooks se ejecutan desde `notebooks/` con el kernel del entorno virtual, o desde la línea de comandos:
 
-El proceso registra el hash del commit de origen para
-mantener la trazabilidad de los datos. Actualmente, descarga
-la última versión disponible del repositorio de StatsBomb.
+```bash
+cd notebooks
+jupyter nbconvert --to notebook --execute --inplace 02_silver_eda.ipynb
+```
 
-Los datos descargados se almacenan localmente y se excluyen
-del control de versiones mediante `.gitignore`.
-
-Para más información, consultar la
-[documentación de datos](data/README.md).
+Para la reproducción detallada de los datos (versión exacta de la fuente, parámetros de la muestra, tablas y variables), consulta [`data/README.md`](data/README.md).
