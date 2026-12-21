@@ -3,11 +3,11 @@ import subprocess
 import tempfile
 import shutil
 
-# Define the URL of the GitHub repository containing the StatsBomb data
+# URL del repositorio de GitHub que contiene los datos de StatsBomb
 URL = "https://github.com/hudl/open-data.git"
-# Define the root directory and destination path for the downloaded data
+# Directorio raíz del proyecto y ruta de destino de los datos descargados
 ROOT = Path(__file__).resolve().parents[2]
-# Define the destination path for the downloaded data
+# Ruta de destino de los datos descargados
 DESTINATION = ROOT / "data" / "bronze" / "statsbomb"
 
 
@@ -22,25 +22,25 @@ def download_statsbomb():
         repository = Path(tmp) / "open-data"
         print("Downloading StatsBomb data...")
 
-        # Clone the repository into the temporary directory depth 1 to avoid downloading the entire history
+        # Clonar el repositorio en el directorio temporal con profundidad 1 para no descargar todo el historial
         subprocess.run(["git", "clone","--depth", "1", URL, str(repository)], check=True)
 
-        # Copy the contents of the repository to the destination directory
+        # Copiar el contenido del repositorio al directorio de destino
         shutil.copytree(repository / "data", DESTINATION, dirs_exist_ok=True)
 
-        # Retrieve the source repository commit hash to keep track of the version of the data (Git commit hash)
+        # Obtener el hash del commit del repositorio de origen para registrar la versión de los datos
         commit = subprocess.check_output(
             ["git", "-C", str(repository), "rev-parse", "HEAD"],
             text=True
         ).strip()
 
-        # Save the commit hash to a file in the destination directory
+        # Guardar el hash del commit en un archivo del directorio de destino
         (DESTINATION / "_source_commit.txt").write_text(commit, encoding="utf-8")
 
-    # Count the number of files downloaded and print the result
+    # Contar los archivos descargados y mostrar el resultado
     total = sum(1 for _ in DESTINATION.rglob("*.json"))
 
-    # Display download summary
+    # Mostrar el resumen de la descarga
     print("Download completed.")
     print(f"JSON files: {total}")
     print(f"Source commit: {commit}")
