@@ -177,6 +177,70 @@ class StateMachineTest(unittest.TestCase):
         self.assertTrue(result["sequence_valid"])
         self.assertEqual(result["seconds_played"], 1000.0 + 4300.0)
 
+    def test_participation_intervals(self):
+        sequence = _sequence([
+            (1, 0.0, "Starting XI"),
+            (2, 1000.0, "Player Off"),
+            (3, 1100.0, "Player On"),
+            (4, 2000.0, "Substitution Off"),
+        ])
+
+        result = calculate_participation(
+            sequence, 5400.0
+        )
+
+        intervals = result["intervals"]
+
+        self.assertEqual(len(intervals), 2)
+
+        self.assertEqual(
+            intervals[0]["start_seconds"], 0.0
+        )
+        self.assertEqual(
+            intervals[0]["end_seconds"], 1000.0
+        )
+        self.assertEqual(
+            intervals[1]["start_seconds"], 1100.0
+        )
+        self.assertEqual(
+            intervals[1]["end_seconds"], 2000.0
+        )
+
+        self.assertEqual(
+            sum(
+                i["end_seconds"] - i["start_seconds"]
+                for i in intervals
+            ),
+            result["seconds_played"]
+        )
+
+    def test_interval_final_whistle(self):
+        sequence = _sequence([
+            (1, 0.0, "Starting XI")
+        ])
+
+        result = calculate_participation(
+            sequence, 5400.0
+        )
+
+        interval = result["intervals"][0]
+
+        self.assertEqual(interval["end_seconds"], 5400.0)
+        self.assertEqual(interval["end_reason"], "Final Whistle")
+
+    def test_invalid_sequence_has_no_intervals(self):
+        sequence = _sequence([
+            (1, 0.0, "Starting XI"),
+            (2, 1000.0, "Player Off"),
+        ])
+
+        result = calculate_participation(
+            sequence, 5400.0
+        )
+
+        self.assertFalse(result["sequence_valid"])
+        self.assertEqual(result["intervals"], [])
+
 
 class EventFlatteningTest(unittest.TestCase):
     def test_nested_payload_is_flattened(self) -> None:
@@ -235,7 +299,7 @@ class PilotEventsAndMinutesTest(unittest.TestCase):
     def tearDownClass(cls) -> None:
         cls._temporary_dir.cleanup()
 
-    def test_all_seven_tables_are_written(self) -> None:
+    def test_all_eight_tables_are_written(self) -> None:
         for table_name in (
             "competitions",
             "matches",
@@ -244,8 +308,11 @@ class PilotEventsAndMinutesTest(unittest.TestCase):
             "lineups",
             "events",
             "player_minutes",
+            "participation_intervals",
         ):
-            self.assertTrue((self.output_dir / f"{table_name}.parquet").exists())
+            self.assertTrue(
+                (self.output_dir / f"{table_name}.parquet").exists()
+            )
 
     def test_events_table(self) -> None:
         events = self.tables["events"]

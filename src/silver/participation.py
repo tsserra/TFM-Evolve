@@ -393,15 +393,53 @@ def build_participation_audit(
     return audit
 
 
-def calculate_participation(group: pd.DataFrame, match_duration: float) -> dict[str, Any]:
-    """Ejecuta la máquina de estados de la auditoría para la secuencia de un jugador en un partido."""
+def calculate_participation(
+    group: pd.DataFrame,
+    match_duration: float
+) -> dict[str, Any]:
+
     state = "bench"
-    entry_time: float | None = None
+    entry_event = None
     played_seconds = 0.0
     issues: list[str] = []
+    intervals = []
     previous_time = -1.0
 
-    for event in group.sort_values(["period", "event_index"]).itertuples(index=False):
+    def close_interval(end_seconds, exit_event=None):
+        nonlocal played_seconds
+
+        start = entry_event.elapsed_seconds_clean
+        played_seconds += end_seconds - start
+
+        intervals.append({
+            "start_seconds": start,
+            "end_seconds": end_seconds,
+            "start_period": entry_event.period,
+            "start_index": entry_event.event_index,
+            "start_event_id": entry_event.event_id,
+            "start_reason": entry_event.action,
+            "end_period": (
+                exit_event.period
+                if exit_event is not None else None
+            ),
+            "end_index": (
+                exit_event.event_index
+                if exit_event is not None else None
+            ),
+            "end_event_id": (
+                exit_event.event_id
+                if exit_event is not None else None
+            ),
+            "end_reason": (
+                exit_event.action
+                if exit_event is not None else "Final Whistle"
+            ),
+        })
+
+    for event in group.sort_values(
+        ["period", "event_index"]
+    ).itertuples(index=False):
+
         time = event.elapsed_seconds_clean
         action = event.action
         invalid = event.invalid_timestamp_remaining
@@ -421,27 +459,30 @@ def calculate_participation(group: pd.DataFrame, match_duration: float) -> dict[
 
         if action in ENTRY_ACTIONS:
             if state == "bench":
-                entry_time = time
+                entry_event = event
                 state = "active"
             else:
                 issues.append("Unexpected entry")
+
         elif action == "Player On":
             if state == "temporary_off":
-                entry_time = time
+                entry_event = event
                 state = "active"
             else:
                 issues.append("Unexpected return")
+
         elif action == "Player Off":
             if state == "active":
-                played_seconds += time - entry_time
-                entry_time = None
+                close_interval(time, event)
+                entry_event = None
                 state = "temporary_off"
             else:
                 issues.append("Unexpected temporary exit")
+
         elif action in FINAL_EXIT_ACTIONS:
             if state == "active":
-                played_seconds += time - entry_time
-                entry_time = None
+                close_interval(time, event)
+                entry_event = None
                 state = "finished"
             elif state == "temporary_off":
                 state = "finished"
@@ -449,18 +490,27 @@ def calculate_participation(group: pd.DataFrame, match_duration: float) -> dict[
                 issues.append("Unexpected final exit")
 
     if state == "active":
-        played_seconds += match_duration - entry_time
+        close_interval(match_duration)
+
     elif state == "temporary_off":
         issues.append("Unconfirmed final exit")
 
-    if pd.isna(match_duration) or not 0 <= played_seconds <= match_duration:
+    if (
+        pd.isna(match_duration)
+        or not 0 <= played_seconds <= match_duration
+    ):
         issues.append("Invalid total duration")
 
     return {
-        "seconds_played": played_seconds if not issues else float("nan"),
-        "minutes_played": played_seconds / 60 if not issues else float("nan"),
+        "seconds_played": (
+            played_seconds if not issues else float("nan")
+        ),
+        "minutes_played": (
+            played_seconds / 60 if not issues else float("nan")
+        ),
         "sequence_valid": len(issues) == 0,
         "issues": "; ".join(issues),
+        "intervals": intervals if not issues else [],
     }
 
 
@@ -695,7 +745,7 @@ def build_player_minutes(
     participation: pd.DataFrame,
     events: pd.DataFrame,
     match_periods: pd.DataFrame,
-) -> tuple[pd.DataFrame, list[dict[str, Any]]]:
+) -> tuple[pd.DataFrame, pd.DataFrame, list[dict[str, Any]]]:
     """Construye la tabla de minutos por jugador y la lista de correcciones aplicadas."""
     match_durations = (
         match_periods.groupby("match_id")["duration_seconds_clean"].sum()
@@ -926,4 +976,75 @@ def build_player_minutes(
         final[column] = final[column].astype("string")
 
     final = final.sort_values(["match_id", "team_id", "player_id"]).reset_index(drop=True)
-    return final[PLAYER_MINUTES_COLUMNS], corrections
+    intervals = build_participation_intervals(
+        revised, final
+    )
+
+    intervals = build_participation_intervals(revised, final)
+
+    return final[PLAYER_MINUTES_COLUMNS], intervals, corrections
+
+def build_participation_intervals(
+    revised: pd.DataFrame,
+    player_minutes: pd.DataFrame,
+) -> pd.DataFrame:
+
+    columns = [
+        "match_id", "player_id", "interval_id",
+        "start_seconds", "end_seconds",
+        "start_period", "start_index",
+        "start_event_id", "start_reason",
+        "end_period", "end_index",
+        "end_event_id", "end_reason",
+    ]
+
+    records = [
+        {
+            "match_id": row.match_id,
+            "player_id": row.player_id,
+            "interval_id": interval_id,
+            **interval,
+        }
+        for row in revised.itertuples(index=False)
+        if row.sequence_valid
+        for interval_id, interval in enumerate(
+            row.intervals, 1
+        )
+    ]
+
+    frame = pd.DataFrame.from_records(
+        records, columns=columns
+    )
+
+    for column in ("match_id", "player_id", "interval_id"):
+        frame[column] = frame[column].astype("int64")
+
+    frame = frame.merge(
+        player_minutes[["match_id", "player_id", "team_id"]],
+        on=["match_id", "player_id"],
+        validate="many_to_one",
+    )
+
+    for column in ("start_seconds", "end_seconds"):
+        frame[column] = frame[column].astype("float64")
+
+    for column in ("start_period", "end_period",
+                   "start_index", "end_index"):
+        frame[column] = frame[column].astype("Int64")
+
+    for column in ("start_event_id", "end_event_id",
+                   "start_reason", "end_reason"):
+        frame[column] = frame[column].astype("string")
+
+    for bound in ("start", "end"):
+        frame[f"{bound}_ms"] = (
+            frame[f"{bound}_seconds"] * 1000
+        ).round().astype("int64")
+
+    frame["duration_seconds"] = (
+        frame["end_ms"] - frame["start_ms"]
+    ) / 1000
+
+    return frame.sort_values(
+        ["match_id", "player_id", "interval_id"]
+    ).reset_index(drop=True)

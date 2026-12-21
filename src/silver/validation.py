@@ -527,3 +527,136 @@ def summarize_event_tables(tables: dict[str, pd.DataFrame]) -> dict[str, int]:
         "minutes_max": float(played["minutes_played"].max()) if len(played) else 0.0,
         "minutes_total": float(played["minutes_played"].sum()),
     }
+def validate_participation_intervals(
+    tables: dict[str, pd.DataFrame]
+) -> list[str]:
+    """Valida los intervalos activos de participación."""
+
+    intervals = tables["participation_intervals"]
+    minutes = tables["player_minutes"]
+    keys = ["match_id", "team_id", "player_id"]
+
+    checks = [
+        assert_unique_key(
+            intervals,
+            ["match_id", "player_id", "interval_id"],
+            "participation_intervals",
+        ),
+        assert_foreign_key(
+            intervals, keys, minutes, keys,
+            "participation_intervals -> player_minutes",
+        ),
+        assert_no_nulls(
+            intervals,
+            [
+                "start_seconds", "end_seconds",
+                "start_ms", "end_ms", "duration_seconds",
+                "start_period", "start_index",
+                "start_event_id", "start_reason", "end_reason",
+            ],
+            "participation_intervals",
+        ),
+    ]
+
+    timing = intervals.merge(
+        minutes[keys + ["match_duration_minutes"]],
+        on=keys,
+        validate="many_to_one",
+    )
+
+    match_end_ms = (
+        timing["match_duration_minutes"] * 60 * 1000
+    ).round()
+
+    if (
+        timing["start_seconds"].lt(0).any()
+        or timing["end_seconds"].lt(
+            timing["start_seconds"]
+        ).any()
+        or timing["start_ms"].lt(0).any()
+        or timing["end_ms"].lt(timing["start_ms"]).any()
+        or timing["end_ms"].gt(match_end_ms).any()
+        or not timing["start_ms"].eq(
+            (timing["start_seconds"] * 1000).round()
+        ).all()
+        or not timing["end_ms"].eq(
+            (timing["end_seconds"] * 1000).round()
+        ).all()
+    ):
+        raise ValueError(
+            "participation_intervals: invalid time bounds"
+        )
+
+    expected_duration = (
+        timing["end_ms"] - timing["start_ms"]
+    ) / 1000
+
+    if not (
+        timing["duration_seconds"] - expected_duration
+    ).abs().le(1e-6).all():
+        raise ValueError(
+            "participation_intervals: inconsistent duration"
+        )
+
+    checks.append(
+        "participation_intervals: valid time bounds and durations"
+    )
+
+    ordered = intervals.sort_values(keys + ["interval_id"])
+
+    expected_ids = ordered.groupby(keys).cumcount() + 1
+
+    if not ordered["interval_id"].eq(expected_ids).all():
+        raise ValueError(
+            "participation_intervals: non-contiguous interval IDs"
+        )
+
+    checks.append(
+        "participation_intervals: consecutive interval IDs"
+    )
+
+    previous_end = ordered.groupby(keys)["end_ms"].shift()
+
+    if ordered["start_ms"].lt(previous_end).any():
+        raise ValueError(
+            "participation_intervals: overlapping intervals"
+        )
+
+    checks.append(
+        "participation_intervals: no overlapping intervals"
+    )
+
+    eligible = minutes.loc[
+        minutes["has_played"].fillna(False)
+        & minutes["sequence_valid"].fillna(False)
+    ]
+
+    if _key_tuples(intervals, keys) != _key_tuples(eligible, keys):
+        raise ValueError(
+            "participation_intervals: participant coverage differs"
+        )
+
+    checks.append(
+        "participation_intervals: all and only valid participants"
+    )
+
+    expected_seconds = eligible.set_index(keys)["seconds_played"]
+
+    actual_seconds = (
+        intervals.groupby(keys)["duration_seconds"]
+        .sum()
+        .reindex(expected_seconds.index)
+    )
+
+    if not (
+        actual_seconds - expected_seconds
+    ).abs().le(1e-6).all():
+        raise ValueError(
+            "participation_intervals: duration differs from player minutes"
+        )
+
+    checks.append(
+        "participation_intervals: totals match player minutes"
+    )
+
+    return checks

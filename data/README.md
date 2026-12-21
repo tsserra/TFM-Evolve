@@ -35,8 +35,8 @@ Resultado esperado:
 
 - `data/bronze/statsbomb/` con los archivos JSON de la fuente y `_source_commit.txt`.
 - `data/samples/laliga_2015_2016_3825565.csv` con una fila.
-- `data/silver/laliga_2015_2016_3825565/` con siete Parquet y `run_info.json`; la ejecución termina con `Validations passed: 49`.
-- `Ran 34 tests ... OK`.
+- `data/silver/laliga_2015_2016_3825565/` con ocho Parquet y `run_info.json`; la ejecución termina con `Validations passed: 57`.
+- `Ran 37 tests ... OK`.
 
 Los resultados de referencia se obtuvieron con la versión de la fuente indicada en la sección 3. Con una versión posterior pueden variar.
 
@@ -125,7 +125,7 @@ python -m src.silver.build_silver --manifest data/samples/laliga_2015_2016_38255
 | `--bronze-dir` | `data/bronze/statsbomb` |
 | `--output-dir` | `data/silver/<nombre del manifiesto sin extensión>` |
 
-El pipeline ([`src/silver/`](../src/silver/)) funciona con cualquier manifiesto. Ejecuta 49 validaciones y, si alguna falla, se detiene sin dar la salida por válida.
+El pipeline ([`src/silver/`](../src/silver/)) está diseñado para funcionar con cualquier manifiesto. Ejecuta 57 validaciones y, si alguna falla, se detiene sin dar la salida por válida. La ampliación de intervalos se ha comprobado con el partido piloto.
 
 ### Tablas
 
@@ -138,8 +138,11 @@ El pipeline ([`src/silver/`](../src/silver/)) funciona con cualquier manifiesto.
 | `lineups` | convocado y partido | `match_id`, `team_id`, `player_id` | 36 | 6 |
 | `events` | evento | `match_id`, `event_id` | 3.296 | 165 |
 | `player_minutes` | convocado y partido | `match_id`, `team_id`, `player_id` | 36 | 19 |
+| `participation_intervals` | intervalo activo por jugador y partido | `match_id`, `player_id`, `interval_id` | 29 | 17 |
 
 Las tablas se relacionan mediante `match_id`, `team_id`, `player_id` y `competition_id`/`season_id`.
+
+La tabla `participation_intervals` materializa los intervalos activos de las secuencias definitivas reconstruidas mediante la máquina de estados de Data Audit (§4.7). Conserva los límites temporales y los identificadores, períodos, índices y motivos de entrada y salida. Se valida la integridad de claves, los campos obligatorios, los límites y duraciones, la numeración consecutiva, la ausencia de solapamientos, la cobertura de participantes válidos y la coincidencia entre la suma de las duraciones y los segundos disputados.
 
 `run_info.json` registra el manifiesto y su huella SHA-256, el commit de origen, las filas y columnas de cada tabla, la duración de cada partido, las correcciones aplicadas, las validaciones superadas y las versiones de Python, pandas y pyarrow.
 
@@ -160,6 +163,7 @@ events = pd.read_parquet("data/silver/laliga_2015_2016_3825565/events.parquet")
 | `lineups` | `jersey_number`, `is_starter`, `position_interval_count` |
 | `events` | **Comunes:** `event_id`, `event_index`, `period`, `timestamp`, `type_name`, `team_id`, `player_id`, `position_name`, `location_x`, `location_y`, `possession`, `play_pattern_name`, `under_pressure`, `duration_seconds`.<br>**Por tipo de evento:** `pass_*`, `shot_*` (incluido `shot_statsbomb_xg`), `carry_*`, `duel_*`, `dribble_*`, `goalkeeper_*`, etc.<br>**Reloj:** `local_seconds`, `elapsed_seconds`, `period_duration_seconds`, `timestamp_valid`, `clock_regression`, `is_shootout`. |
 | `player_minutes` | `has_played`, `seconds_played`, `minutes_played`, `match_duration_minutes`, `sequence_valid`, `sequence_corrected`, `needs_review` e indicadores de calidad del partido |
+| `participation_intervals` | `interval_id`, `start_seconds`, `end_seconds`, `duration_seconds`, `start_ms`, `end_ms`, `start_period`, `end_period`, `start_index`, `end_index`, `start_event_id`, `end_event_id`, `start_reason`, `end_reason` |
 
 Al utilizarlas, ten en cuenta que:
 
@@ -167,7 +171,8 @@ Al utilizarlas, ten en cuenta que:
 - `local_seconds` se cuenta desde el inicio del periodo y `elapsed_seconds`, desde el inicio del partido, sin descanso ni tanda de penaltis.
 - Las columnas por tipo de evento solo tienen valor en su tipo; filtra primero por `type_name`.
 - Los indicadores booleanos solo toman el valor verdadero; un nulo no equivale necesariamente a falso.
-- `minutes_played` es el tiempo real disputado, incluido el añadido. Los convocados que no jugaron tienen 0 minutos.
+- `minutes_played` es el tiempo de participación reconstruido, incluido el añadido. Los convocados que no jugaron tienen 0 minutos y no generan intervalos activos.
+- Los límites de `participation_intervals` se expresan en el reloj acumulado del partido; `start_ms` y `end_ms` están en milisegundos. Los intervalos activos son una derivación de GameVision y no equivalen a los intervalos posicionales originales de StatsBomb.
 
 Para la especificación de StatsBomb de cada campo, consulta el directorio [`doc/`](https://github.com/hudl/open-data/tree/master/doc) del repositorio de origen.
 
@@ -193,6 +198,7 @@ data/
 │       ├── lineups.parquet
 │       ├── events.parquet
 │       ├── player_minutes.parquet
+│       ├── participation_intervals.parquet
 │       └── run_info.json
 └── gold/                              # Datos agregados (no versionados)
 ```
@@ -205,7 +211,7 @@ Se ejecutan desde el directorio `notebooks/`:
 
 | Notebook | Requisitos |
 |---|---|
-| [`01_data_audit.ipynb`](../notebooks/01_data_audit.ipynb) | Bronze completo y conexión a internet: la sección 4 consulta la API pública de GitHub. |
+| [`01_data_audit.ipynb`](../notebooks/01_data_audit.ipynb) | Bronze completo y conexión a internet para la recuperación histórica de partidos (sección 1.2). |
 | [`02_silver_eda.ipynb`](../notebooks/02_silver_eda.ipynb) | Capa Silver del piloto (sección 5). |
 
 ## 9. Condiciones de acceso y almacenamiento

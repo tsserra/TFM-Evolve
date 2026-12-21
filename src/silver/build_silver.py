@@ -42,6 +42,7 @@ from .validation import (
     summarize_event_tables,
     summarize_structural_tables,
     validate_event_tables,
+    validate_participation_intervals,
     validate_player_minutes,
     validate_structural_tables,
 )
@@ -147,7 +148,12 @@ def build(
     participation = pd.concat(participation_frames, ignore_index=True)
 
     tables["events"] = build_events_table(event_records)
-    tables["player_minutes"], corrections = build_player_minutes(
+
+    (
+        tables["player_minutes"],
+        tables["participation_intervals"],
+        corrections,
+    ) = build_player_minutes(
         lineups=tables["lineups"],
         raw_lineups=raw_lineups,
         participation=participation,
@@ -159,6 +165,7 @@ def build(
         validate_structural_tables(tables)
         + validate_event_tables(tables)
         + validate_player_minutes(tables)
+        + validate_participation_intervals(tables)
     )
     summary = {
         **summarize_structural_tables(tables),

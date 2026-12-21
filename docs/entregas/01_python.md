@@ -1607,6 +1607,42 @@ Cambios propuestos sobre el alcance:
 - Diseñar el pipeline y las métricas de forma independiente de la temporada, de modo que puedan aplicarse a datos más recientes sin cambios de código.
 - Excluir del prototipo las funcionalidades que dependan de la edad o de los datos de seguimiento hasta disponer de una fuente que los proporcione.
 
+## Corrección de la entrega 1: intervalos de participación
+
+**Fecha:** 21 de diciembre de 2026.
+
+Se incorpora a la capa Silver la tabla `participation_intervals`,
+a partir de las secuencias definitivas reconstruidas mediante
+la máquina de estados desarrollada en Data Audit (§4.7).
+
+La tabla conserva los intervalos activos de cada jugador,
+sus límites temporales y los eventos que justifican las
+entradas y salidas del terreno de juego.
+
+| Atributo | Resultado del piloto |
+|---|---:|
+| Tablas Silver | 8 |
+| Intervalos activos | 29 |
+| Columnas de la nueva tabla | 17 |
+| Jugadores con participación | 28 |
+| Secuencias inválidas | 0 |
+| Validaciones superadas | 57 |
+
+Se añaden ocho controles específicos que comprueban las claves,
+la integridad referencial, los campos obligatorios, los límites
+temporales, la numeración consecutiva, la ausencia de
+solapamientos, la cobertura de participantes válidos y la
+coincidencia con los segundos disputados.
+
+Los intervalos activos quedan materializados en Silver y no
+deben confundirse con los intervalos posicionales originales
+de StatsBomb.
+
+Los resultados anteriores de este documento corresponden a
+la versión original de la entrega. La nueva implementación
+ha sido comprobada con el partido piloto y queda pendiente
+su validación sobre una muestra de mayor tamaño.
+
 ### **Problemas pendientes**
 
 | Problema | Acción prevista |

@@ -27,10 +27,10 @@ El prototipo se desarrolla con datos históricos de [StatsBomb Open Data](https:
 
 - Adquisición automatizada de la fuente, con registro de la versión descargada.
 - Auditoría de calidad de todo el catálogo de StatsBomb.
-- Pipeline de limpieza que genera la capa Silver (7 tablas) de la muestra piloto, con 49 validaciones y 34 pruebas automatizadas.
+- Pipeline de limpieza que genera la capa Silver (8 tablas) de la muestra piloto, con 57 validaciones y 37 pruebas automatizadas.
 - EDA descriptivo de la muestra piloto y conclusiones de viabilidad.
 
-**Siguiente paso:** modelo de datos, SQL y capa Gold (Actividad 2).
+**Siguiente paso:** completar las mejoras pendientes de Silver y avanzar hacia el modelo de datos, SQL y capa Gold (Actividad 2).
 
 ## Entregas
 
@@ -43,7 +43,7 @@ El prototipo se desarrolla con datos históricos de [StatsBomb Open Data](https:
 
 ```text
 StatsBomb Open Data ─► Bronze ─► Manifiesto de muestra ─► Silver ─► Gold
-                     JSON original   (partidos)          7 tablas    (Actividad 2)
+                     JSON original   (partidos)          8 tablas    (Actividad 2)
                                                          Parquet
 ```
 
