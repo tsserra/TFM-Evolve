@@ -976,9 +976,6 @@ def build_player_minutes(
         final[column] = final[column].astype("string")
 
     final = final.sort_values(["match_id", "team_id", "player_id"]).reset_index(drop=True)
-    intervals = build_participation_intervals(
-        revised, final
-    )
 
     intervals = build_participation_intervals(revised, final)
 
